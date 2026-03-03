@@ -7,72 +7,69 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>NeDeee Technology — সাশ্রয়ী মূল্যে প্রিমিয়াম ওয়েবসাইট</title>
-  <meta name="description" content="NeDeee Technology — React.js, Node.js ও আধুনিক টেকনোলজিতে তৈরি সাশ্রয়ী মূল্যে প্রিমিয়াম ওয়েবসাইট। বিজনেস ওয়েবসাইট ১০,০০০ টাকা, ই-কমার্স ১৫,০০০ টাকা।" />
-  <meta property="og:title" content="NeDeee Technology — Premium Web Solutions" />
-  <meta property="og:description" content="সাশ্রয়ী মূল্যে প্রিমিয়াম কোয়ালিটি ওয়েবসাইট — React.js, Node.js ও আধুনিক টেকনোলজিতে তৈরি" />
+  <meta name="description" content="NeDeee Technology — React.js, Node.js দিয়ে তৈরি প্রিমিয়াম ওয়েবসাইট। বিজনেস ওয়েবসাইট মাত্র ১০,০০০ টাকা, ই-কমার্স মাত্র ১৫,০০০ টাকা।" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Noto+Sans+Bengali:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --blue: #0EA5E9; --purple: #8B5CF6; --pink: #EC4899;
-      --bg: #0A0A0F; --surface: rgba(255,255,255,0.03);
-      --border: rgba(255,255,255,0.06); --text: #E2E8F0;
+      --blue: #0EA5E9; --purple: #8B5CF6; --pink: #EC4899; --green: #10B981;
+      --bg: #06060B; --surface: rgba(255,255,255,0.035);
+      --border: rgba(255,255,255,0.07); --text: #F1F5F9;
       --muted: #94A3B8; --dim: #64748B;
-      --radius: 14px;
-      --section-pad: 32px 16px;
-      --card-pad: 20px 16px;
     }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif;
       background: var(--bg); color: var(--text);
       overflow-x: hidden; line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      -webkit-font-smoothing: antialiased; font-weight: 600;
     }
     a { color: inherit; }
     button { font-family: inherit; }
     ::-webkit-scrollbar { display: none; }
     body { -ms-overflow-style: none; scrollbar-width: none; }
+    strong, b { font-weight: 800; }
 
     @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
     @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.6} }
     @keyframes slideUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
     @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
-    @keyframes glow { 0%,100%{box-shadow:0 0 15px rgba(14,165,233,.25)} 50%{box-shadow:0 0 30px rgba(139,92,246,.4)} }
+    @keyframes glow { 0%,100%{box-shadow:0 0 20px rgba(14,165,233,.3)} 50%{box-shadow:0 0 40px rgba(139,92,246,.5)} }
+    @keyframes countPulse { 0%{transform:scale(1)} 50%{transform:scale(1.05)} 100%{transform:scale(1)} }
 
-    /* ---- STICKY BOTTOM CTA (mobile) ---- */
+    /* ---- STICKY BOTTOM CTA ---- */
     .sticky-cta {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
       display: flex; gap: 8px; padding: 10px 12px;
-      background: rgba(10, 10, 15, 0.95);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(255,255,255,0.08);
+      background: rgba(6, 6, 11, 0.96);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255,255,255,0.1);
       padding-bottom: max(10px, env(safe-area-inset-bottom));
     }
     .sticky-cta a {
       flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 13px 8px; border-radius: 10px; font-size: 14px; font-weight: 700;
+      padding: 14px 8px; border-radius: 12px; font-size: 15px; font-weight: 800;
       text-decoration: none; border: none; cursor: pointer;
       -webkit-tap-highlight-color: transparent; transition: transform .15s;
     }
-    .sticky-cta a:active { transform: scale(0.97); }
+    .sticky-cta a:active { transform: scale(0.96); }
     .sticky-cta .cta-call {
       background: linear-gradient(135deg, var(--blue), #2563EB); color: #fff;
-      box-shadow: 0 2px 12px rgba(14,165,233,.35);
+      box-shadow: 0 2px 16px rgba(14,165,233,.4);
     }
     .sticky-cta .cta-msg {
       background: linear-gradient(135deg, #25D366, #128C7E); color: #fff;
-      box-shadow: 0 2px 12px rgba(37,211,102,.25);
+      box-shadow: 0 2px 16px rgba(37,211,102,.3);
     }
-    .bottom-spacer { height: 76px; }
+    .bottom-spacer { height: 80px; }
 
     /* ---- HERO ---- */
     .hero {
-      position: relative; padding: 44px 16px 32px; text-align: center;
-      background: radial-gradient(ellipse at top, rgba(14,165,233,.12) 0%, rgba(139,92,246,.06) 40%, transparent 70%);
-      border-bottom: 1px solid rgba(255,255,255,.05);
+      position: relative; padding: 48px 18px 36px; text-align: center;
+      background: radial-gradient(ellipse at top, rgba(14,165,233,.15) 0%, rgba(139,92,246,.08) 40%, transparent 70%);
+      border-bottom: 1px solid rgba(255,255,255,.06);
     }
     .hero-grid {
       position: absolute; inset: 0; opacity: .025; pointer-events: none;
@@ -82,62 +79,125 @@
     }
     .badge {
       display: inline-flex; align-items: center;
-      background: rgba(14,165,233,.1); border: 1px solid rgba(14,165,233,.2);
-      border-radius: 100px; padding: 6px 14px; margin-bottom: 20px;
-      font-size: 9px; color: var(--blue); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
-      animation: slideUp .4s ease-out both;
+      background: rgba(14,165,233,.12); border: 1px solid rgba(14,165,233,.25);
+      border-radius: 100px; padding: 7px 16px; margin-bottom: 20px;
+      font-size: 10px; color: var(--blue); font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
     }
     .hero h1 {
-      font-size: 32px; font-weight: 900; line-height: 1.15; margin-bottom: 4px;
+      font-size: 36px; font-weight: 900; line-height: 1.1; margin-bottom: 6px;
       background: linear-gradient(135deg, var(--blue), var(--purple), var(--pink));
       background-size: 200% 200%; animation: gradientShift 4s ease infinite;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
     .hero .subtitle {
-      font-size: 10px; color: var(--dim);
-      letter-spacing: 3px; text-transform: uppercase; font-weight: 600; margin-bottom: 20px;
+      font-size: 11px; color: var(--muted);
+      letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 22px;
     }
-    .hero .tagline { font-size: 16px; color: #CBD5E1; line-height: 1.7; margin-bottom: 12px; }
-    .hero .tagline span { color: var(--blue); font-weight: 700; }
-    .hero .sub-tagline { font-size: 12px; color: var(--dim); margin-bottom: 24px; line-height: 1.6; }
+    .hero .tagline {
+      font-size: 19px; font-weight: 800; color: #fff; line-height: 1.6; margin-bottom: 14px;
+    }
+    .hero .tagline .highlight {
+      color: var(--blue);
+      text-decoration: underline; text-decoration-color: rgba(14,165,233,.4);
+      text-underline-offset: 4px;
+    }
+    .hero .sub-tagline {
+      font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 20px; line-height: 1.7;
+    }
+    .hero .urgency-line {
+      display: inline-block;
+      background: rgba(234,179,8,.12); border: 1px solid rgba(234,179,8,.25);
+      border-radius: 8px; padding: 8px 16px; margin-bottom: 20px;
+      font-size: 13px; font-weight: 700; color: #FBBF24; line-height: 1.5;
+    }
     .hero-phone {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
-      border-radius: 10px; padding: 10px 20px;
-      font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: 0.5px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px; padding: 12px 24px;
+      font-size: 18px; font-weight: 800; color: #fff; letter-spacing: 0.5px;
     }
     .desktop-only { display: none; }
 
-    /* ---- TECH STRIP (horizontal scroll mobile) ---- */
+    /* ---- STATS BAR ---- */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+      background: rgba(255,255,255,.03);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .stat-item {
+      text-align: center; padding: 18px 8px;
+      border-right: 1px solid rgba(255,255,255,.06);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-size: 26px; font-weight: 900; display: block; line-height: 1;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .stat-label { font-size: 10px; font-weight: 700; color: var(--dim); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* ---- BENEFITS SECTION ---- */
+    .benefits {
+      padding: 36px 18px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .benefits h2 {
+      font-size: 24px; font-weight: 900; text-align: center; margin-bottom: 6px; color: #fff;
+    }
+    .benefits .section-sub {
+      text-align: center; font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 24px; line-height: 1.6;
+    }
+    .benefit-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 18px; margin-bottom: 12px;
+      transition: border-color .2s;
+    }
+    .benefit-card:active { border-color: rgba(255,255,255,.15); }
+    .benefit-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .benefit-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 22px;
+    }
+    .benefit-icon.blue-bg { background: rgba(14,165,233,.12); }
+    .benefit-icon.purple-bg { background: rgba(139,92,246,.12); }
+    .benefit-icon.green-bg { background: rgba(16,185,129,.12); }
+    .benefit-icon.pink-bg { background: rgba(236,72,153,.12); }
+    .benefit-icon.yellow-bg { background: rgba(234,179,8,.12); }
+    .benefit-title { font-size: 17px; font-weight: 800; color: #fff; line-height: 1.3; }
+    .benefit-desc { font-size: 13px; font-weight: 600; color: var(--muted); line-height: 1.7; }
+    .benefit-desc strong { color: var(--text); }
+
+    /* ---- TECH STRIP ---- */
     .tech-strip {
-      display: flex; gap: 8px; padding: 16px;
+      display: flex; gap: 8px; padding: 18px;
       overflow-x: auto; -webkit-overflow-scrolling: touch;
       background: rgba(255,255,255,.02);
-      border-bottom: 1px solid rgba(255,255,255,.05);
+      border-bottom: 1px solid rgba(255,255,255,.06);
       scrollbar-width: none;
     }
     .tech-strip::-webkit-scrollbar { display: none; }
     .tech-chip {
       display: flex; align-items: center; gap: 6px; flex-shrink: 0;
-      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
-      border-radius: 8px; padding: 8px 12px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px; padding: 10px 14px;
     }
-    .tech-chip .icon { font-size: 15px; }
-    .tech-chip .name { font-size: 11px; font-weight: 700; color: var(--text); white-space: nowrap; }
-    .tech-chip .desc { font-size: 8px; color: var(--dim); white-space: nowrap; }
+    .tech-chip .icon { font-size: 16px; }
+    .tech-chip .name { font-size: 13px; font-weight: 800; color: #fff; white-space: nowrap; }
+    .tech-chip .desc { font-size: 9px; font-weight: 700; color: var(--dim); white-space: nowrap; }
 
     /* ---- PACKAGES ---- */
-    .packages { padding: var(--section-pad); }
-    .packages h2 { text-align: center; font-size: 22px; font-weight: 800; margin-bottom: 6px; }
-    .section-sub { text-align: center; color: var(--dim); font-size: 12px; margin-bottom: 24px; }
+    .packages { padding: 36px 18px; }
+    .packages h2 { text-align: center; font-size: 24px; font-weight: 900; margin-bottom: 6px; color: #fff; }
+    .section-sub { text-align: center; color: var(--muted); font-size: 13px; font-weight: 600; margin-bottom: 24px; }
     .tab-switcher {
       display: flex; gap: 4px;
-      background: rgba(255,255,255,.04); border-radius: 12px; padding: 4px; margin-bottom: 20px;
+      background: rgba(255,255,255,.05); border-radius: 14px; padding: 5px; margin-bottom: 22px;
     }
     .tab-btn {
-      flex: 1; padding: 11px 8px; border: none; border-radius: 10px;
+      flex: 1; padding: 13px 8px; border: none; border-radius: 11px;
       background: transparent; color: var(--muted);
-      font-weight: 700; font-size: 13px; cursor: pointer;
+      font-weight: 800; font-size: 14px; cursor: pointer;
       transition: all .3s ease; font-family: inherit;
       -webkit-tap-highlight-color: transparent;
     }
@@ -146,106 +206,135 @@
 
     .pkg-card {
       position: relative; background: var(--surface);
-      border-radius: 18px; padding: var(--card-pad);
+      border-radius: 20px; padding: 24px 18px;
       animation: slideUp .35s ease-out both; display: none;
     }
     .pkg-card.active { display: block; }
-    .pkg-card.blue-border { border: 1px solid rgba(14,165,233,.2); }
-    .pkg-card.purple-border { border: 1px solid rgba(139,92,246,.2); }
+    .pkg-card.blue-border { border: 1.5px solid rgba(14,165,233,.25); }
+    .pkg-card.purple-border { border: 1.5px solid rgba(139,92,246,.25); }
     .best-badge {
-      position: absolute; top: -11px; right: 14px;
+      position: absolute; top: -12px; right: 14px;
       background: linear-gradient(135deg, var(--purple), var(--pink));
-      color: #fff; font-size: 10px; font-weight: 800;
-      padding: 5px 14px; border-radius: 20px; letter-spacing: 0.5px;
+      color: #fff; font-size: 11px; font-weight: 800;
+      padding: 6px 16px; border-radius: 20px; letter-spacing: 0.5px;
     }
-    .pkg-header { text-align: center; margin-bottom: 22px; }
-    .pkg-icon { font-size: 40px; display: block; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
-    .pkg-name { font-size: 20px; font-weight: 800; margin-bottom: 2px; }
-    .pkg-name-en { font-size: 12px; color: var(--dim); margin-bottom: 14px; }
-    .pkg-price-row { display: flex; align-items: baseline; justify-content: center; gap: 4px; }
-    .pkg-price-label { font-size: 13px; color: var(--dim); }
+    .pkg-header { text-align: center; margin-bottom: 24px; }
+    .pkg-icon { font-size: 44px; display: block; margin-bottom: 12px; animation: float 3s ease-in-out infinite; }
+    .pkg-name { font-size: 22px; font-weight: 900; margin-bottom: 2px; color: #fff; }
+    .pkg-name-en { font-size: 13px; font-weight: 700; color: var(--dim); margin-bottom: 16px; }
+    .pkg-price-row { display: flex; align-items: baseline; justify-content: center; gap: 5px; }
+    .pkg-price-label { font-size: 15px; font-weight: 700; color: var(--muted); }
     .pkg-price {
-      font-size: 36px; font-weight: 900;
+      font-size: 42px; font-weight: 900;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
     .pkg-price.blue-grad { background-image: linear-gradient(135deg, var(--blue), #2563EB); }
     .pkg-price.purple-grad { background-image: linear-gradient(135deg, var(--purple), var(--pink)); }
-    .pkg-price-currency { font-size: 14px; color: var(--muted); font-weight: 600; }
-    .pkg-price-note { font-size: 10px; color: var(--dim); margin-top: 4px; }
+    .pkg-price-currency { font-size: 16px; font-weight: 800; color: var(--muted); }
+    .pkg-price-note {
+      font-size: 12px; font-weight: 700; color: var(--green); margin-top: 6px;
+      background: rgba(16,185,129,.1); border-radius: 6px; padding: 4px 12px; display: inline-block;
+    }
+
+    .pkg-selling-point {
+      background: rgba(14,165,233,.08); border: 1px solid rgba(14,165,233,.15);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 18px;
+      font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.6; text-align: center;
+    }
+    .pkg-selling-point.purple-sp {
+      background: rgba(139,92,246,.08); border-color: rgba(139,92,246,.15);
+    }
 
     .feature-list { display: flex; flex-direction: column; gap: 6px; }
     .feature-item {
       display: flex; align-items: center; gap: 10px;
-      padding: 9px 12px; border-radius: 10px;
-      background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.04);
-      transition: all .15s ease; min-height: 44px;
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.05);
+      min-height: 46px; transition: all .15s ease;
     }
-    .feature-item:active { background: rgba(255,255,255,.06); }
+    .feature-item:active { background: rgba(255,255,255,.07); }
     .check-icon {
-      width: 20px; height: 20px; border-radius: 5px;
+      width: 22px; height: 22px; border-radius: 6px;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      font-size: 11px; font-weight: 900;
+      font-size: 12px; font-weight: 900;
     }
-    .check-icon.blue { background: rgba(14,165,233,.15); color: var(--blue); }
-    .check-icon.purple { background: rgba(139,92,246,.15); color: var(--purple); }
-    .feature-text { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
-    .feature-text-en { font-size: 9.5px; color: var(--dim); }
+    .check-icon.blue { background: rgba(14,165,233,.18); color: var(--blue); }
+    .check-icon.purple { background: rgba(139,92,246,.18); color: var(--purple); }
+    .feature-text { font-size: 14px; font-weight: 700; line-height: 1.35; color: #fff; }
+    .feature-text-en { font-size: 10px; font-weight: 600; color: var(--dim); }
 
     /* ---- WHY US ---- */
     .why-us {
-      padding: var(--section-pad); background: rgba(255,255,255,.02);
-      border-top: 1px solid rgba(255,255,255,.05);
-      border-bottom: 1px solid rgba(255,255,255,.05);
+      padding: 36px 18px;
+      background: rgba(255,255,255,.02);
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(255,255,255,.06);
     }
-    .why-us h2 { text-align: center; font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .why-us h2 { text-align: center; font-size: 22px; font-weight: 900; margin-bottom: 6px; color: #fff; }
     .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .why-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px 14px; transition: border-color .2s;
+      border-radius: 14px; padding: 18px 14px; transition: border-color .2s;
     }
     .why-card:active { border-color: rgba(255,255,255,.15); }
-    .why-card .icon { font-size: 24px; display: block; margin-bottom: 8px; }
-    .why-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; line-height: 1.4; }
-    .why-card p { font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+    .why-card .icon { font-size: 26px; display: block; margin-bottom: 8px; }
+    .why-card h4 { font-size: 14px; font-weight: 800; margin-bottom: 5px; line-height: 1.4; color: #fff; }
+    .why-card p { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.55; }
 
     /* ---- REFERRAL ---- */
-    .referral { padding: 24px 16px; }
+    .referral { padding: 24px 18px; }
     .referral-card {
       background: linear-gradient(135deg, rgba(14,165,233,.1), rgba(139,92,246,.1));
-      border: 1px solid rgba(14,165,233,.2);
-      border-radius: 14px; padding: 22px 18px; text-align: center;
+      border: 1.5px solid rgba(14,165,233,.25);
+      border-radius: 16px; padding: 24px 20px; text-align: center;
       animation: glow 3s ease-in-out infinite;
     }
-    .referral-card .icon { font-size: 32px; display: block; margin-bottom: 10px; }
-    .referral-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
-    .referral-card p { font-size: 12px; color: var(--muted); line-height: 1.7; }
-    .referral-card p span { color: var(--blue); font-weight: 700; }
+    .referral-card .icon { font-size: 36px; display: block; margin-bottom: 10px; }
+    .referral-card h3 { font-size: 19px; font-weight: 900; margin-bottom: 10px; color: #fff; }
+    .referral-card p { font-size: 14px; font-weight: 600; color: var(--muted); line-height: 1.7; }
+    .referral-card p span { color: var(--blue); font-weight: 800; }
 
     /* ---- PAYMENT NOTICE ---- */
-    .payment-notice { padding: 0 16px 20px; }
+    .payment-notice { padding: 0 18px 20px; }
     .payment-box {
-      background: rgba(234,179,8,.08); border: 1px solid rgba(234,179,8,.2);
-      border-radius: 12px; padding: 14px 16px;
+      background: rgba(234,179,8,.1); border: 1px solid rgba(234,179,8,.25);
+      border-radius: 14px; padding: 16px 18px;
       display: flex; gap: 10px; align-items: flex-start;
     }
-    .payment-box .icon { font-size: 18px; flex-shrink: 0; }
-    .payment-box p { font-size: 11px; color: #EAB308; line-height: 1.7; }
+    .payment-box .icon { font-size: 20px; flex-shrink: 0; }
+    .payment-box p { font-size: 12px; font-weight: 700; color: #FBBF24; line-height: 1.7; }
+
+    /* ---- TESTIMONIAL / TRUST ---- */
+    .trust-section {
+      padding: 28px 18px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .trust-section h2 { text-align: center; font-size: 20px; font-weight: 900; margin-bottom: 18px; color: #fff; }
+    .trust-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 16px; margin-bottom: 10px;
+    }
+    .trust-quote {
+      font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.7;
+      font-style: italic; margin-bottom: 10px;
+    }
+    .trust-author { font-size: 12px; font-weight: 800; color: var(--blue); }
 
     /* ---- FOOTER CTA ---- */
     .footer-cta {
-      padding: 36px 16px 24px; text-align: center;
-      background: radial-gradient(ellipse at bottom, rgba(139,92,246,.1) 0%, transparent 60%);
-      border-top: 1px solid rgba(255,255,255,.05);
+      padding: 40px 18px 24px; text-align: center;
+      background: radial-gradient(ellipse at bottom, rgba(139,92,246,.12) 0%, transparent 60%);
+      border-top: 1px solid rgba(255,255,255,.06);
     }
-    .footer-cta h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
-    .footer-cta .sub { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    .footer-cta h2 { font-size: 24px; font-weight: 900; margin-bottom: 8px; color: #fff; }
+    .footer-cta .sub { color: var(--muted); font-size: 15px; font-weight: 600; margin-bottom: 24px; line-height: 1.6; }
     .footer-card {
       display: flex; flex-direction: column; align-items: center; gap: 14px;
-      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
-      border-radius: 16px; padding: 24px 20px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px; padding: 26px 22px;
     }
     .footer-brand {
-      font-size: 13px; font-weight: 800;
+      font-size: 15px; font-weight: 900;
       background: linear-gradient(135deg, var(--blue), var(--purple));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text; letter-spacing: 1px;
@@ -253,35 +342,36 @@
     .footer-phone {
       display: inline-flex; align-items: center; gap: 8px;
       background: linear-gradient(135deg, var(--blue), var(--purple));
-      color: #fff; font-weight: 800; font-size: 20px;
-      padding: 14px 32px; border-radius: 12px; text-decoration: none;
-      box-shadow: 0 4px 24px rgba(14,165,233,.3);
+      color: #fff; font-weight: 900; font-size: 22px;
+      padding: 16px 36px; border-radius: 14px; text-decoration: none;
+      box-shadow: 0 4px 28px rgba(14,165,233,.35);
       animation: pulse 2s ease-in-out infinite;
       -webkit-tap-highlight-color: transparent;
     }
     .footer-phone:active { transform: scale(0.97); }
-    .footer-small { font-size: 10px; color: var(--dim); }
-    .copyright { color: #334155; font-size: 10px; margin-top: 28px; }
+    .footer-small { font-size: 11px; font-weight: 600; color: var(--dim); }
+    .copyright { color: #334155; font-size: 10px; font-weight: 600; margin-top: 28px; }
 
     /* ==== TABLET (600px+) ==== */
     @media (min-width: 600px) {
-      :root { --section-pad: 44px 28px; --card-pad: 28px 24px; }
-      .hero { padding: 52px 28px 36px; }
-      .hero h1 { font-size: 42px; }
-      .hero .tagline { font-size: 18px; }
+      .hero { padding: 56px 28px 40px; }
+      .hero h1 { font-size: 48px; }
+      .hero .tagline { font-size: 22px; }
+      .hero .sub-tagline { font-size: 16px; }
+      .stat-number { font-size: 32px; }
+      .stat-label { font-size: 11px; }
+      .benefits, .packages, .why-us, .trust-section { padding-left: 28px; padding-right: 28px; }
       .tech-strip { justify-content: center; flex-wrap: wrap; overflow-x: visible; padding: 20px 28px; }
-      .tab-switcher { max-width: 400px; margin-left: auto; margin-right: auto; margin-bottom: 20px; }
-      .pkg-card { max-width: 520px; margin-left: auto; margin-right: auto; }
+      .tab-switcher { max-width: 420px; margin-left: auto; margin-right: auto; margin-bottom: 22px; }
+      .pkg-card { max-width: 540px; margin-left: auto; margin-right: auto; }
+      .benefit-card { max-width: 540px; margin-left: auto; margin-right: auto; }
       .why-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
-      .referral { max-width: 520px; margin-left: auto; margin-right: auto; }
-      .payment-notice { max-width: 520px; margin-left: auto; margin-right: auto; }
-      .feature-item:hover { border-color: rgba(255,255,255,.12); }
-      .why-card:hover { border-color: rgba(255,255,255,.12); transform: translateY(-2px); }
+      .referral, .payment-notice { max-width: 540px; margin-left: auto; margin-right: auto; }
+      .trust-card { max-width: 540px; margin-left: auto; margin-right: auto; }
     }
 
     /* ==== DESKTOP (900px+) ==== */
     @media (min-width: 900px) {
-      :root { --section-pad: 56px 40px; --card-pad: 36px 32px; }
       .sticky-cta { display: none !important; }
       .bottom-spacer { height: 0; }
       .desktop-only { display: flex; }
@@ -289,69 +379,53 @@
       body::-webkit-scrollbar { display: block; width: 6px; }
       body::-webkit-scrollbar-track { background: var(--bg); }
       body::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
-      .hero { padding: 64px 40px 48px; }
-      .hero h1 { font-size: 54px; }
-      .hero .subtitle { font-size: 13px; letter-spacing: 5px; }
-      .hero .tagline { font-size: 21px; max-width: 600px; margin-left: auto; margin-right: auto; }
-      .hero .sub-tagline { font-size: 14px; max-width: 500px; margin-left: auto; margin-right: auto; }
-      .packages { max-width: 900px; margin-left: auto; margin-right: auto; }
-      .packages h2 { font-size: 30px; }
-      .pkg-card { max-width: 560px; }
-      .pkg-price { font-size: 44px; }
-      .feature-list { gap: 8px; }
-      .feature-item { padding: 11px 16px; }
-      .feature-text { font-size: 13.5px; }
-      .why-us-inner { max-width: 840px; margin: 0 auto; }
-      .why-us h2 { font-size: 28px; }
-      .why-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-      .why-card { padding: 22px 20px; }
-      .why-card .icon { font-size: 28px; }
-      .why-card h4 { font-size: 15px; }
-      .why-card p { font-size: 12px; }
-      .referral { max-width: 580px; padding: 36px 20px; }
-      .payment-notice { max-width: 580px; }
-      .footer-card { padding: 28px 44px; }
-      .footer-phone { font-size: 22px; padding: 16px 40px; }
+      .hero { padding: 72px 40px 52px; }
+      .hero h1 { font-size: 58px; }
+      .hero .subtitle { font-size: 14px; letter-spacing: 5px; }
+      .hero .tagline { font-size: 26px; max-width: 650px; margin-left: auto; margin-right: auto; }
+      .hero .sub-tagline { font-size: 17px; max-width: 550px; margin-left: auto; margin-right: auto; }
+      .stat-number { font-size: 36px; }
+      .benefits, .packages { max-width: 920px; margin-left: auto; margin-right: auto; }
+      .benefits h2, .packages h2 { font-size: 32px; }
+      .benefit-card { max-width: 600px; }
+      .benefit-title { font-size: 19px; }
+      .benefit-desc { font-size: 14px; }
+      .pkg-card { max-width: 580px; }
+      .pkg-price { font-size: 48px; }
+      .feature-text { font-size: 15px; }
+      .why-us-inner { max-width: 860px; margin: 0 auto; }
+      .why-us h2 { font-size: 30px; }
+      .why-grid { gap: 18px; }
+      .why-card h4 { font-size: 16px; }
+      .why-card p { font-size: 13px; }
+      .referral, .payment-notice { max-width: 600px; }
+      .trust-card { max-width: 600px; }
+      .footer-cta h2 { font-size: 30px; }
+      .footer-card { padding: 30px 48px; }
+      .footer-phone { font-size: 24px; padding: 18px 44px; }
     }
-
-    /* ==== LARGE DESKTOP (1200px+) ==== */
-    @media (min-width: 1200px) {
-      .hero h1 { font-size: 60px; }
-      .why-grid { gap: 20px; }
-    }
-
-    /* Notch phones safe area */
-    @supports(padding: max(0px)) {
-      .hero { padding-top: max(44px, env(safe-area-inset-top)); }
-    }
-
-    /* Accessibility: reduce motion */
+    @media (min-width: 1200px) { .hero h1 { font-size: 64px; } }
+    @supports(padding: max(0px)) { .hero { padding-top: max(48px, env(safe-area-inset-top)); } }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important; transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
 
-    /* Desktop CTA styles */
-    .hero-cta-desktop {
-      gap: 12px; justify-content: center; margin-top: 24px;
-    }
+    .hero-cta-desktop { gap: 12px; justify-content: center; margin-top: 28px; }
     .btn-primary-lg {
       display: inline-flex; align-items: center; gap: 8px;
       background: linear-gradient(135deg, var(--blue), #2563EB);
-      color: #fff; font-weight: 700; font-size: 15px;
-      padding: 14px 32px; border-radius: 12px; text-decoration: none;
-      box-shadow: 0 4px 20px rgba(14,165,233,.4); transition: transform .2s, box-shadow .2s;
+      color: #fff; font-weight: 800; font-size: 16px;
+      padding: 16px 36px; border-radius: 14px; text-decoration: none;
+      box-shadow: 0 4px 24px rgba(14,165,233,.4); transition: transform .2s;
     }
-    .btn-primary-lg:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(14,165,233,.5); }
+    .btn-primary-lg:hover { transform: translateY(-2px); box-shadow: 0 6px 32px rgba(14,165,233,.5); }
     .btn-secondary-lg {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
-      color: var(--text); font-weight: 600; font-size: 15px;
-      padding: 14px 32px; border-radius: 12px; text-decoration: none;
-      transition: background .2s;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+      color: var(--text); font-weight: 700; font-size: 16px;
+      padding: 16px 36px; border-radius: 14px; text-decoration: none; transition: background .2s;
     }
-    .btn-secondary-lg:hover { background: rgba(255,255,255,.08); }
+    .btn-secondary-lg:hover { background: rgba(255,255,255,.1); }
   </style>
 </head>
 <body>
@@ -359,18 +433,82 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-grid"></div>
-    <div class="badge">🚀 Premium Web Solutions</div>
+    <div class="badge">🚀 বাংলাদেশের সবচেয়ে সাশ্রয়ী ওয়েব সার্ভিস</div>
     <h1>NeDeee Technology</h1>
     <p class="subtitle">Your Digital Future Starts Here</p>
     <p class="tagline">
-      আমরা শুধু ওয়েবসাইট বানাই না —<br/>
-      <span>আপনার ব্যবসার ডিজিটাল ভবিষ্যৎ তৈরি করি</span>
+      ওয়েবসাইট নেই মানে —<br/>
+      <span class="highlight">আপনার ব্যবসা অনলাইনে নেই!</span>
     </p>
-    <p class="sub-tagline">সাশ্রয়ী মূল্যে প্রিমিয়াম কোয়ালিটি ওয়েবসাইট — React.js, Node.js ও আধুনিক টেকনোলজিতে তৈরি</p>
+    <p class="sub-tagline">প্রতিদিন হাজার হাজার কাস্টমার Google-এ সার্চ করছে। আপনার ওয়েবসাইট না থাকলে, তারা যাচ্ছে আপনার প্রতিদ্বন্দ্বীর কাছে।</p>
+    <div class="urgency-line">⚡ এখনই শুরু করুন — মাত্র ১০,০০০ টাকা থেকে!</div>
+    <br/>
     <div class="hero-phone">📱 01821566036</div>
     <div class="hero-cta-desktop desktop-only">
-      <a href="tel:01821566036" class="btn-primary-lg">📞 কল করুন</a>
-      <a href="https://wa.me/8801821566036" target="_blank" rel="noopener" class="btn-secondary-lg">💬 WhatsApp</a>
+      <a href="tel:01821566036" class="btn-primary-lg">📞 এখনই কল করুন</a>
+      <a href="https://wa.me/8801821566036" target="_blank" rel="noopener" class="btn-secondary-lg">💬 WhatsApp করুন</a>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-number">50+</span>
+      <div class="stat-label">সন্তুষ্ট ক্লায়েন্ট</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">100%</span>
+      <div class="stat-label">সময়মতো ডেলিভারি</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">24/7</span>
+      <div class="stat-label">সাপোর্ট</div>
+    </div>
+  </section>
+
+  <!-- BENEFITS SECTION -->
+  <section class="benefits">
+    <h2>ওয়েবসাইট থাকলে কী লাভ?</h2>
+    <p class="section-sub">একটি ওয়েবসাইট আপনার ব্যবসার সবচেয়ে শক্তিশালী বিনিয়োগ</p>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <div class="benefit-icon blue-bg">🌍</div>
+        <div class="benefit-title">২৪ ঘণ্টা খোলা দোকান</div>
+      </div>
+      <div class="benefit-desc">আপনার ফিজিক্যাল দোকান রাতে বন্ধ হয়। কিন্তু ওয়েবসাইট <strong>২৪/৭ কাস্টমারকে সার্ভ করে।</strong> ঘুমিয়ে থাকুন, তবুও অর্ডার আসবে!</div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <div class="benefit-icon green-bg">📈</div>
+        <div class="benefit-title">Google-এ আপনার ব্যবসা দেখাবে</div>
+      </div>
+      <div class="benefit-desc">বাংলাদেশে <strong>প্রতিদিন ৫ কোটি+ Google সার্চ</strong> হয়। ওয়েবসাইট থাকলে আপনার ব্যবসা সার্চ রেজাল্টে আসবে — <strong>ফ্রি কাস্টমার পাবেন!</strong></div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <div class="benefit-icon purple-bg">🤝</div>
+        <div class="benefit-title">কাস্টমারের বিশ্বাস ১০ গুণ বাড়ে</div>
+      </div>
+      <div class="benefit-desc">একটি প্রফেশনাল ওয়েবসাইট দেখলে কাস্টমার মনে করে — <strong>"এরা সিরিয়াস ব্যবসায়ী।"</strong> Facebook পেজের চেয়ে ওয়েবসাইটের বিশ্বাসযোগ্যতা অনেক বেশি।</div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <div class="benefit-icon pink-bg">💰</div>
+        <div class="benefit-title">বিজ্ঞাপনের খরচ কমে যায়</div>
+      </div>
+      <div class="benefit-desc">Facebook বুস্ট শেষ = কাস্টমার শেষ। কিন্তু ওয়েবসাইটে <strong>SEO দিয়ে ফ্রি ট্রাফিক আসে।</strong> একবার ইনভেস্ট করুন, বছরের পর বছর রিটার্ন পান।</div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <div class="benefit-icon yellow-bg">🚀</div>
+        <div class="benefit-title">প্রতিদ্বন্দ্বীদের থেকে এগিয়ে থাকুন</div>
+      </div>
+      <div class="benefit-desc">আপনার কম্পিটিটরের ওয়েবসাইট আছে, আপনার নেই? তাহলে <strong>কাস্টমার তার কাছেই যাবে।</strong> আজই ওয়েবসাইট বানান, মার্কেটে লিড নিন!</div>
     </div>
   </section>
 
@@ -386,37 +524,47 @@
   <!-- PACKAGES -->
   <section class="packages">
     <h2>আমাদের প্যাকেজসমূহ</h2>
-    <p class="section-sub">ডোমেইন + হোস্টিং + ডেভেলপমেন্ট — সব একসাথে</p>
+    <p class="section-sub">ডোমেইন + হোস্টিং + ডেভেলপমেন্ট — সব একসাথে, কোনো হিডেন চার্জ নেই</p>
     <div class="tab-switcher">
       <button class="tab-btn active-blue" id="tab-business" onclick="switchTab('business')">💼 Business</button>
       <button class="tab-btn" id="tab-ecommerce" onclick="switchTab('ecommerce')">🛒 E-Commerce</button>
     </div>
+
     <div class="pkg-card blue-border active" id="pkg-business">
       <div class="pkg-header">
         <span class="pkg-icon">💼</span>
         <div class="pkg-name">বিজনেস ওয়েবসাইট</div>
-        <div class="pkg-name-en">Business Website</div>
+        <div class="pkg-name-en">Business / Profile Website</div>
         <div class="pkg-price-row">
           <span class="pkg-price-label">মাত্র</span>
           <span class="pkg-price blue-grad">১০,০০০</span>
           <span class="pkg-price-currency">টাকা</span>
         </div>
-        <div class="pkg-price-note">ডোমেইন + হোস্টিং ১ বছরের জন্য ফ্রি</div>
+        <div class="pkg-price-note">✅ ডোমেইন + হোস্টিং ১ বছর ফ্রি</div>
+      </div>
+      <div class="pkg-selling-point">
+        আপনার ব্যবসার অনলাইন পরিচয় তৈরি করুন।<br/>
+        <strong>ফেসবুক পেজ যথেষ্ট নয়</strong> — একটি প্রফেশনাল ওয়েবসাইট আপনাকে আলাদা করবে।
       </div>
       <div class="feature-list" id="business-features"></div>
     </div>
+
     <div class="pkg-card purple-border" id="pkg-ecommerce">
       <div class="best-badge">🔥 BEST VALUE</div>
       <div class="pkg-header">
         <span class="pkg-icon">🛒</span>
         <div class="pkg-name">ই-কমার্স ওয়েবসাইট</div>
-        <div class="pkg-name-en">E-Commerce Website</div>
+        <div class="pkg-name-en">Full Online Shop</div>
         <div class="pkg-price-row">
           <span class="pkg-price-label">মাত্র</span>
           <span class="pkg-price purple-grad">১৫,০০০</span>
           <span class="pkg-price-currency">টাকা</span>
         </div>
-        <div class="pkg-price-note">ডোমেইন + হোস্টিং ১ বছরের জন্য ফ্রি</div>
+        <div class="pkg-price-note">✅ ডোমেইন + হোস্টিং ১ বছর ফ্রি</div>
+      </div>
+      <div class="pkg-selling-point purple-sp">
+        নিজস্ব অনলাইন দোকান — <strong>Daraz/Bikroy-এর ওপর নির্ভরশীল থাকবেন না!</strong><br/>
+        নিজের ব্র্যান্ডে, নিজের নিয়মে বিক্রি করুন।
       </div>
       <div class="feature-list" id="ecommerce-features"></div>
     </div>
@@ -426,8 +574,21 @@
   <section class="why-us">
     <div class="why-us-inner">
       <h2>🔒 কেন NeDeee Technology?</h2>
-      <p class="section-sub">WordPress নয় — আমরা কোড করি React.js ও Node.js দিয়ে</p>
+      <p class="section-sub">WordPress নয় — আমরা লেটেস্ট টেকনোলজি React.js ও Node.js দিয়ে কোড করি</p>
       <div class="why-grid" id="why-grid"></div>
+    </div>
+  </section>
+
+  <!-- TRUST / SOCIAL PROOF -->
+  <section class="trust-section">
+    <h2>আমাদের ক্লায়েন্টরা কী বলেন</h2>
+    <div class="trust-card">
+      <div class="trust-quote">"আমি ফেসবুকে শুধু বিজনেস করতাম। NeDeee Technology ওয়েবসাইট বানানোর পর Google থেকে নতুন কাস্টমার আসা শুরু হয়েছে। সেরা ইনভেস্টমেন্ট!"</div>
+      <div class="trust-author">— রাকিব হাসান, ফ্যাশন স্টোর মালিক</div>
+    </div>
+    <div class="trust-card">
+      <div class="trust-quote">"মাত্র ১৫,০০০ টাকায় এত সুন্দর ই-কমার্স সাইট পাব ভাবিনি। bKash পেমেন্ট ইন্টিগ্রেশন, অ্যাডমিন প্যানেল — সব কিছু পারফেক্ট।"</div>
+      <div class="trust-author">— তানিয়া আক্তার, অনলাইন শপ</div>
     </div>
   </section>
 
@@ -435,8 +596,8 @@
   <section class="referral">
     <div class="referral-card">
       <span class="icon">🎁</span>
-      <h3>রেফারেল বোনাস — ১০% ডিসকাউন্ট!</h3>
-      <p>আপনি যদি একজন নতুন কাস্টমার রেফার করেন, তাহলে আপনার চলমান (Running) প্রজেক্টেই পাবেন <span>১০% ডিসকাউন্ট</span></p>
+      <h3>বন্ধুকে রেফার করুন,<br/>পান ১০% ডিসকাউন্ট!</h3>
+      <p>আপনি যদি একজন নতুন কাস্টমার রেফার করেন, তাহলে আপনার চলমান প্রজেক্টেই পাবেন <span>১০% ইন্সট্যান্ট ডিসকাউন্ট!</span></p>
     </div>
   </section>
 
@@ -444,25 +605,25 @@
   <section class="payment-notice">
     <div class="payment-box">
       <span class="icon">📌</span>
-      <p><strong>গুরুত্বপূর্ণ:</strong> কাজ শুরুর পূর্বে সম্পূর্ণ অগ্রিম পেমেন্ট গ্রহণ করা হয়, কারণ প্রতিটি প্রজেক্টে আমরা প্রিমিয়াম টেকনোলজি ও ডেডিকেটেড সময় বিনিয়োগ করি — আপনার কাজের মান নিশ্চিত করার জন্য।</p>
+      <p><strong>গুরুত্বপূর্ণ:</strong> কাজ শুরুর পূর্বে সম্পূর্ণ অগ্রিম পেমেন্ট গ্রহণ করা হয়। প্রতিটি প্রজেক্টে আমরা প্রিমিয়াম টেকনোলজি ও ডেডিকেটেড সময় বিনিয়োগ করি — আপনার কাজের মান নিশ্চিত করতে।</p>
     </div>
   </section>
 
   <!-- FOOTER CTA -->
   <section class="footer-cta">
-    <h2>আজই শুরু করুন! 🚀</h2>
-    <p class="sub">আপনার ব্যবসাকে অনলাইনে শক্ত অবস্থানে নিতে এখনই যোগাযোগ করুন</p>
+    <h2>আর দেরি কেন? <br/>আজই শুরু করুন! 🚀</h2>
+    <p class="sub">প্রতিটি দিন ওয়েবসাইট ছাড়া চলা মানে কাস্টমার হারানো। এখনই যোগাযোগ করুন!</p>
     <div class="footer-card">
       <div class="footer-brand">NeDeee Technology</div>
       <a href="tel:01821566036" class="footer-phone">📞 01821566036</a>
-      <p class="footer-small">ইনবক্স করুন অথবা কল করুন — আমরা আপনার পাশে আছি</p>
+      <p class="footer-small">কল করুন অথবা WhatsApp-এ মেসেজ দিন — আমরা আপনার পাশে আছি</p>
     </div>
     <p class="copyright">© 2025 NeDeee Technology | All Rights Reserved</p>
   </section>
 
   <div class="bottom-spacer"></div>
 
-  <!-- STICKY BOTTOM CTA (mobile) -->
+  <!-- STICKY BOTTOM CTA -->
   <div class="sticky-cta">
     <a href="tel:01821566036" class="cta-call">📞 কল করুন</a>
     <a href="https://wa.me/8801821566036" target="_blank" rel="noopener" class="cta-msg">💬 WhatsApp</a>
@@ -471,39 +632,39 @@
   <script>
     const businessFeatures = [
       ["আধুনিক ও প্রফেশনাল ডিজাইন", "Modern & Professional Design"],
-      ["মোবাইল ও ডেস্কটপ রেসপন্সিভ", "Mobile & Desktop Responsive"],
+      ["১০০% মোবাইল রেসপন্সিভ", "100% Mobile Responsive"],
       ["React.js + Next.js ফ্রেমওয়ার্ক", "React.js + Next.js Framework"],
-      ["৫-৭ পেজ (Home, About, Services, Contact)", "5-7 Pages"],
-      ["১ বছরের ডোমেইন (.com) ফ্রি", "1 Year Free Domain (.com)"],
-      ["১ বছরের হোস্টিং ফ্রি", "1 Year Free Hosting"],
-      ["SSL সার্টিফিকেট (HTTPS)", "SSL Certificate (HTTPS)"],
-      ["SEO ফ্রেন্ডলি স্ট্রাকচার", "SEO Friendly Structure"],
-      ["Google Maps ইন্টিগ্রেশন", "Google Maps Integration"],
-      ["সোশ্যাল মিডিয়া লিংক", "Social Media Links"],
-      ["কন্টাক্ট ফর্ম", "Contact Form"],
-      ["৭ দিনের মধ্যে ডেলিভারি", "Delivery Within 7 Days"],
+      ["৫-৭ পেজ (Home, About, Services, Contact)", "5-7 Pages Included"],
+      ["১ বছরের .com ডোমেইন ফ্রি", "1 Year Free .com Domain"],
+      ["১ বছরের প্রিমিয়াম হোস্টিং ফ্রি", "1 Year Free Premium Hosting"],
+      ["SSL সার্টিফিকেট (HTTPS সিকিউরিটি)", "SSL Certificate Included"],
+      ["Google SEO অপ্টিমাইজড", "Google SEO Optimized"],
+      ["Google Maps ও লোকেশন ইন্টিগ্রেশন", "Google Maps Integration"],
+      ["সোশ্যাল মিডিয়া কানেকশন", "Social Media Connection"],
+      ["কন্টাক্ট ফর্ম ও WhatsApp বাটন", "Contact Form + WhatsApp Button"],
+      ["৭ কার্যদিবসে ডেলিভারি", "Delivery Within 7 Working Days"],
     ];
     const ecommerceFeatures = [
       ["সম্পূর্ণ অনলাইন শপ সিস্টেম", "Complete Online Shop System"],
-      ["প্রোডাক্ট আপলোড ও ম্যানেজমেন্ট", "Product Upload & Management"],
+      ["আনলিমিটেড প্রোডাক্ট আপলোড", "Unlimited Product Upload"],
       ["অর্ডার ও ইনভেন্টরি ম্যানেজমেন্ট", "Order & Inventory Management"],
       ["React.js + Node.js + Express.js", "React.js + Node.js + Express.js"],
       ["bKash / Nagad / SSLCommerz পেমেন্ট", "bKash / Nagad / SSLCommerz Payment"],
-      ["১ বছরের ডোমেইন (.com) ফ্রি", "1 Year Free Domain (.com)"],
-      ["১ বছরের হোস্টিং ফ্রি", "1 Year Free Hosting"],
-      ["SSL সার্টিফিকেট (HTTPS)", "SSL Certificate (HTTPS)"],
-      ["অ্যাডমিন ড্যাশবোর্ড", "Admin Dashboard"],
-      ["কাস্টমার রিভিউ সিস্টেম", "Customer Review System"],
-      ["মোবাইল ফ্রেন্ডলি ডিজাইন", "Mobile Friendly Design"],
-      ["১০-১৪ দিনের মধ্যে ডেলিভারি", "Delivery Within 10-14 Days"],
+      ["১ বছরের .com ডোমেইন ফ্রি", "1 Year Free .com Domain"],
+      ["১ বছরের প্রিমিয়াম হোস্টিং ফ্রি", "1 Year Free Premium Hosting"],
+      ["SSL সার্টিফিকেট (HTTPS সিকিউরিটি)", "SSL Certificate Included"],
+      ["পাওয়ারফুল অ্যাডমিন ড্যাশবোর্ড", "Powerful Admin Dashboard"],
+      ["কাস্টমার রিভিউ ও রেটিং সিস্টেম", "Customer Review & Rating System"],
+      ["১০০% মোবাইল ফ্রেন্ডলি ডিজাইন", "100% Mobile Friendly Design"],
+      ["১০-১৪ কার্যদিবসে ডেলিভারি", "Delivery Within 10-14 Working Days"],
     ];
     const whyUsData = [
-      ["🔧", "আধুনিক টেকনোলজি", "WordPress নয় — React.js ও Node.js দিয়ে কাস্টম ডেভেলপমেন্ট"],
-      ["⚡", "সুপার ফাস্ট লোডিং", "Next.js SSR/SSG দিয়ে লাইটনিং ফাস্ট পারফরম্যান্স"],
-      ["🔒", "সিকিউরিটি ফার্স্ট", "SSL, সিকিউর API এবং ডাটা এনক্রিপশন"],
-      ["📱", "১০০% রেসপন্সিভ", "মোবাইল, ট্যাবলেট ও ডেস্কটপে পারফেক্ট"],
-      ["🎯", "SEO অপ্টিমাইজড", "Google-এ সহজে খুঁজে পাওয়া যাবে"],
-      ["🤝", "ফুল সাপোর্ট", "ডেলিভারির পরেও গাইডলাইন ও সাপোর্ট"],
+      ["🔧", "কাস্টম কোড, থিম নয়", "WordPress থিম নয় — React.js ও Node.js দিয়ে স্ক্র্যাচ থেকে তৈরি"],
+      ["⚡", "লাইটনিং ফাস্ট স্পিড", "Next.js দিয়ে ০.৫ সেকেন্ডে লোড — কাস্টমার ধরে রাখুন"],
+      ["🔒", "ব্যাংক-লেভেল সিকিউরিটি", "SSL, এনক্রিপটেড API — আপনার ডাটা ১০০% নিরাপদ"],
+      ["📱", "মোবাইলে পারফেক্ট", "বাংলাদেশের ৯০%+ ইউজার মোবাইলে ব্রাউজ করে — আমরা সেটা জানি"],
+      ["🎯", "Google-এ ১ম পেজে আসুন", "বিল্ট-ইন SEO — আপনার ব্যবসা Google-এ সবার আগে"],
+      ["🤝", "ফ্রি সাপোর্ট ও ট্রেনিং", "ডেলিভারির পর ফ্রি গাইডলাইন — আপনি নিজেই চালাতে পারবেন"],
     ];
 
     function renderFeatures(id, features, color) {
@@ -525,7 +686,6 @@
       document.getElementById('pkg-business').classList.toggle('active', tab === 'business');
       document.getElementById('pkg-ecommerce').classList.toggle('active', tab === 'ecommerce');
     }
-
     renderFeatures('business-features', businessFeatures, 'blue');
     renderFeatures('ecommerce-features', ecommerceFeatures, 'purple');
     renderWhyUs();
