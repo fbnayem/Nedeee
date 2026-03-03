@@ -2,8 +2,11 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NeDeee Technology — সাশ্রয়ী মূল্যে প্রিমিয়াম ওয়েবসাইট সার্ভিস</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0A0A0F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>NeDeee Technology — সাশ্রয়ী মূল্যে প্রিমিয়াম ওয়েবসাইট</title>
   <meta name="description" content="NeDeee Technology — React.js, Node.js ও আধুনিক টেকনোলজিতে তৈরি সাশ্রয়ী মূল্যে প্রিমিয়াম ওয়েবসাইট। বিজনেস ওয়েবসাইট ১০,০০০ টাকা, ই-কমার্স ১৫,০০০ টাকা।" />
   <meta property="og:title" content="NeDeee Technology — Premium Web Solutions" />
   <meta property="og:description" content="সাশ্রয়ী মূল্যে প্রিমিয়াম কোয়ালিটি ওয়েবসাইট — React.js, Node.js ও আধুনিক টেকনোলজিতে তৈরি" />
@@ -17,252 +20,338 @@
       --bg: #0A0A0F; --surface: rgba(255,255,255,0.03);
       --border: rgba(255,255,255,0.06); --text: #E2E8F0;
       --muted: #94A3B8; --dim: #64748B;
+      --radius: 14px;
+      --section-pad: 32px 16px;
+      --card-pad: 20px 16px;
     }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif;
       background: var(--bg); color: var(--text);
       overflow-x: hidden; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+    a { color: inherit; }
+    button { font-family: inherit; }
+    ::-webkit-scrollbar { display: none; }
+    body { -ms-overflow-style: none; scrollbar-width: none; }
 
-    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.65} }
-    @keyframes slideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.6} }
+    @keyframes slideUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
     @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
-    @keyframes glow { 0%,100%{box-shadow:0 0 20px rgba(14,165,233,.3)} 50%{box-shadow:0 0 40px rgba(139,92,246,.5)} }
-    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    @keyframes glow { 0%,100%{box-shadow:0 0 15px rgba(14,165,233,.25)} 50%{box-shadow:0 0 30px rgba(139,92,246,.4)} }
 
-    .anim-1{animation:slideUp .5s ease-out both}
-    .anim-2{animation:slideUp .7s ease-out both}
-    .anim-3{animation:slideUp .9s ease-out both}
-    .anim-4{animation:slideUp 1s ease-out both}
-    .anim-5{animation:slideUp 1.1s ease-out both}
+    /* ---- STICKY BOTTOM CTA (mobile) ---- */
+    .sticky-cta {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      display: flex; gap: 8px; padding: 10px 12px;
+      background: rgba(10, 10, 15, 0.95);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    .sticky-cta a {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 13px 8px; border-radius: 10px; font-size: 14px; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; transition: transform .15s;
+    }
+    .sticky-cta a:active { transform: scale(0.97); }
+    .sticky-cta .cta-call {
+      background: linear-gradient(135deg, var(--blue), #2563EB); color: #fff;
+      box-shadow: 0 2px 12px rgba(14,165,233,.35);
+    }
+    .sticky-cta .cta-msg {
+      background: linear-gradient(135deg, #25D366, #128C7E); color: #fff;
+      box-shadow: 0 2px 12px rgba(37,211,102,.25);
+    }
+    .bottom-spacer { height: 76px; }
 
     /* ---- HERO ---- */
     .hero {
-      position: relative; padding: 60px 20px 40px; text-align: center;
-      background: radial-gradient(ellipse at top, rgba(14,165,233,.15) 0%, rgba(139,92,246,.08) 40%, transparent 70%);
+      position: relative; padding: 44px 16px 32px; text-align: center;
+      background: radial-gradient(ellipse at top, rgba(14,165,233,.12) 0%, rgba(139,92,246,.06) 40%, transparent 70%);
       border-bottom: 1px solid rgba(255,255,255,.05);
     }
     .hero-grid {
-      position: absolute; inset: 0; opacity: .03;
+      position: absolute; inset: 0; opacity: .025; pointer-events: none;
       background-image: linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px),
                          linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px);
-      background-size: 60px 60px; pointer-events: none;
+      background-size: 50px 50px;
     }
     .badge {
-      display: inline-flex; align-items: center; gap: 8px;
+      display: inline-flex; align-items: center;
       background: rgba(14,165,233,.1); border: 1px solid rgba(14,165,233,.2);
-      border-radius: 100px; padding: 8px 20px; margin-bottom: 24;
-      font-size: 10px; color: var(--blue); font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      border-radius: 100px; padding: 6px 14px; margin-bottom: 20px;
+      font-size: 9px; color: var(--blue); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      animation: slideUp .4s ease-out both;
     }
     .hero h1 {
-      font-size: clamp(32px, 6vw, 56px); font-weight: 900; line-height: 1.15; margin-bottom: 4px;
+      font-size: 32px; font-weight: 900; line-height: 1.15; margin-bottom: 4px;
       background: linear-gradient(135deg, var(--blue), var(--purple), var(--pink));
       background-size: 200% 200%; animation: gradientShift 4s ease infinite;
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
     .hero .subtitle {
-      font-size: clamp(12px, 2.2vw, 15px); color: var(--dim);
-      letter-spacing: 4px; text-transform: uppercase; font-weight: 600; margin-bottom: 24px;
+      font-size: 10px; color: var(--dim);
+      letter-spacing: 3px; text-transform: uppercase; font-weight: 600; margin-bottom: 20px;
     }
-    .hero .tagline {
-      font-size: clamp(15px, 3vw, 20px); color: #CBD5E1;
-      max-width: 600px; margin: 0 auto 16px; line-height: 1.7;
-    }
+    .hero .tagline { font-size: 16px; color: #CBD5E1; line-height: 1.7; margin-bottom: 12px; }
     .hero .tagline span { color: var(--blue); font-weight: 700; }
-    .hero .sub-tagline { font-size: 13px; color: var(--dim); max-width: 500px; margin: 0 auto 32px; }
-    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: linear-gradient(135deg, var(--blue), #2563EB);
-      color: #fff; font-weight: 700; font-size: 15px;
-      padding: 14px 32px; border-radius: 12px; text-decoration: none;
-      box-shadow: 0 4px 20px rgba(14,165,233,.4);
-      transition: transform .2s, box-shadow .2s;
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(14,165,233,.5); }
-    .btn-secondary {
+    .hero .sub-tagline { font-size: 12px; color: var(--dim); margin-bottom: 24px; line-height: 1.6; }
+    .hero-phone {
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
-      color: var(--text); font-weight: 600; font-size: 15px;
-      padding: 14px 32px; border-radius: 12px;
+      border-radius: 10px; padding: 10px 20px;
+      font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: 0.5px;
     }
+    .desktop-only { display: none; }
 
-    /* ---- TECH STRIP ---- */
+    /* ---- TECH STRIP (horizontal scroll mobile) ---- */
     .tech-strip {
-      display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
-      padding: 24px 20px; background: rgba(255,255,255,.02);
+      display: flex; gap: 8px; padding: 16px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      background: rgba(255,255,255,.02);
       border-bottom: 1px solid rgba(255,255,255,.05);
+      scrollbar-width: none;
     }
+    .tech-strip::-webkit-scrollbar { display: none; }
     .tech-chip {
-      display: flex; align-items: center; gap: 6px;
+      display: flex; align-items: center; gap: 6px; flex-shrink: 0;
       background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
-      border-radius: 8px; padding: 8px 14px;
+      border-radius: 8px; padding: 8px 12px;
     }
-    .tech-chip .icon { font-size: 16px; }
-    .tech-chip .name { font-size: 12px; font-weight: 700; color: var(--text); }
-    .tech-chip .desc { font-size: 9px; color: var(--dim); }
+    .tech-chip .icon { font-size: 15px; }
+    .tech-chip .name { font-size: 11px; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .tech-chip .desc { font-size: 8px; color: var(--dim); white-space: nowrap; }
 
     /* ---- PACKAGES ---- */
-    .packages { padding: 48px 20px; max-width: 900px; margin: 0 auto; }
-    .packages h2 { text-align: center; font-size: clamp(22px,4vw,32px); font-weight: 800; margin-bottom: 8px; }
-    .packages .section-sub { text-align: center; color: var(--dim); font-size: 14px; margin-bottom: 36px; }
-
+    .packages { padding: var(--section-pad); }
+    .packages h2 { text-align: center; font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .section-sub { text-align: center; color: var(--dim); font-size: 12px; margin-bottom: 24px; }
     .tab-switcher {
-      display: flex; gap: 4px; justify-content: center;
-      background: rgba(255,255,255,.04); border-radius: 12px; padding: 4px;
-      max-width: 420px; margin: 0 auto 32px;
+      display: flex; gap: 4px;
+      background: rgba(255,255,255,.04); border-radius: 12px; padding: 4px; margin-bottom: 20px;
     }
     .tab-btn {
-      flex: 1; padding: 12px 16px; border: none; border-radius: 10px;
+      flex: 1; padding: 11px 8px; border: none; border-radius: 10px;
       background: transparent; color: var(--muted);
       font-weight: 700; font-size: 13px; cursor: pointer;
       transition: all .3s ease; font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
     }
     .tab-btn.active-blue { background: linear-gradient(135deg, var(--blue), #2563EB); color: #fff; }
     .tab-btn.active-purple { background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; }
 
     .pkg-card {
       position: relative; background: var(--surface);
-      border-radius: 20px; padding: 36px 28px;
-      max-width: 540px; margin: 0 auto;
-      animation: slideUp .4s ease-out both;
-      display: none;
+      border-radius: 18px; padding: var(--card-pad);
+      animation: slideUp .35s ease-out both; display: none;
     }
     .pkg-card.active { display: block; }
     .pkg-card.blue-border { border: 1px solid rgba(14,165,233,.2); }
     .pkg-card.purple-border { border: 1px solid rgba(139,92,246,.2); }
-
     .best-badge {
-      position: absolute; top: -12px; right: 20px;
+      position: absolute; top: -11px; right: 14px;
       background: linear-gradient(135deg, var(--purple), var(--pink));
-      color: #fff; font-size: 11px; font-weight: 800;
-      padding: 6px 16px; border-radius: 20px; letter-spacing: 1px;
+      color: #fff; font-size: 10px; font-weight: 800;
+      padding: 5px 14px; border-radius: 20px; letter-spacing: 0.5px;
     }
-    .pkg-header { text-align: center; margin-bottom: 28px; }
-    .pkg-icon { font-size: 48px; display: block; margin-bottom: 12px; animation: float 3s ease-in-out infinite; }
-    .pkg-name { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
-    .pkg-name-en { font-size: 13px; color: var(--dim); margin-bottom: 16px; }
+    .pkg-header { text-align: center; margin-bottom: 22px; }
+    .pkg-icon { font-size: 40px; display: block; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
+    .pkg-name { font-size: 20px; font-weight: 800; margin-bottom: 2px; }
+    .pkg-name-en { font-size: 12px; color: var(--dim); margin-bottom: 14px; }
     .pkg-price-row { display: flex; align-items: baseline; justify-content: center; gap: 4px; }
-    .pkg-price-label { font-size: 14px; color: var(--dim); }
+    .pkg-price-label { font-size: 13px; color: var(--dim); }
     .pkg-price {
-      font-size: 42px; font-weight: 900;
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-size: 36px; font-weight: 900;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
     .pkg-price.blue-grad { background-image: linear-gradient(135deg, var(--blue), #2563EB); }
     .pkg-price.purple-grad { background-image: linear-gradient(135deg, var(--purple), var(--pink)); }
-    .pkg-price-currency { font-size: 16px; color: var(--muted); font-weight: 600; }
-    .pkg-price-note { font-size: 11px; color: var(--dim); margin-top: 4px; }
+    .pkg-price-currency { font-size: 14px; color: var(--muted); font-weight: 600; }
+    .pkg-price-note { font-size: 10px; color: var(--dim); margin-top: 4px; }
 
-    .feature-list { display: flex; flex-direction: column; gap: 8px; }
+    .feature-list { display: flex; flex-direction: column; gap: 6px; }
     .feature-item {
-      display: flex; align-items: center; gap: 12px;
-      padding: 10px 14px; border-radius: 10px;
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: 10px;
       background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.04);
-      transition: all .2s ease;
+      transition: all .15s ease; min-height: 44px;
     }
-    .feature-item:hover { border-color: rgba(255,255,255,.12); }
-    .feature-item.blue-hover:hover { background: rgba(14,165,233,.06); border-color: rgba(14,165,233,.2); }
-    .feature-item.purple-hover:hover { background: rgba(139,92,246,.06); border-color: rgba(139,92,246,.2); }
+    .feature-item:active { background: rgba(255,255,255,.06); }
     .check-icon {
-      width: 22px; height: 22px; border-radius: 6px;
+      width: 20px; height: 20px; border-radius: 5px;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      font-size: 12px; font-weight: 900;
+      font-size: 11px; font-weight: 900;
     }
     .check-icon.blue { background: rgba(14,165,233,.15); color: var(--blue); }
     .check-icon.purple { background: rgba(139,92,246,.15); color: var(--purple); }
-    .feature-text { font-size: 13px; font-weight: 600; }
-    .feature-text-en { font-size: 10px; color: var(--dim); }
+    .feature-text { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+    .feature-text-en { font-size: 9.5px; color: var(--dim); }
 
     /* ---- WHY US ---- */
     .why-us {
-      padding: 48px 20px; background: rgba(255,255,255,.02);
+      padding: var(--section-pad); background: rgba(255,255,255,.02);
       border-top: 1px solid rgba(255,255,255,.05);
       border-bottom: 1px solid rgba(255,255,255,.05);
     }
-    .why-us-inner { max-width: 800px; margin: 0 auto; }
-    .why-us h2 { text-align: center; font-size: clamp(20px,4vw,28px); font-weight: 800; margin-bottom: 8px; }
-    .why-us .section-sub { text-align: center; color: var(--dim); font-size: 13px; margin-bottom: 36px; }
-    .why-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;
-    }
+    .why-us h2 { text-align: center; font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .why-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 20px 18px;
-      transition: border-color .3s, transform .3s;
+      border-radius: 12px; padding: 16px 14px; transition: border-color .2s;
     }
-    .why-card:hover { border-color: rgba(255,255,255,.12); transform: translateY(-2px); }
-    .why-card .icon { font-size: 28px; display: block; margin-bottom: 10px; }
-    .why-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-    .why-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .why-card:active { border-color: rgba(255,255,255,.15); }
+    .why-card .icon { font-size: 24px; display: block; margin-bottom: 8px; }
+    .why-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; line-height: 1.4; }
+    .why-card p { font-size: 10.5px; color: var(--muted); line-height: 1.5; }
 
     /* ---- REFERRAL ---- */
-    .referral { padding: 36px 20px; max-width: 600px; margin: 0 auto; }
+    .referral { padding: 24px 16px; }
     .referral-card {
       background: linear-gradient(135deg, rgba(14,165,233,.1), rgba(139,92,246,.1));
       border: 1px solid rgba(14,165,233,.2);
-      border-radius: 16px; padding: 28px 24px; text-align: center;
+      border-radius: 14px; padding: 22px 18px; text-align: center;
       animation: glow 3s ease-in-out infinite;
     }
-    .referral-card .icon { font-size: 36px; display: block; margin-bottom: 12px; }
-    .referral-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
-    .referral-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .referral-card .icon { font-size: 32px; display: block; margin-bottom: 10px; }
+    .referral-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .referral-card p { font-size: 12px; color: var(--muted); line-height: 1.7; }
     .referral-card p span { color: var(--blue); font-weight: 700; }
 
     /* ---- PAYMENT NOTICE ---- */
-    .payment-notice { padding: 0 20px 24px; max-width: 600px; margin: 0 auto; }
+    .payment-notice { padding: 0 16px 20px; }
     .payment-box {
       background: rgba(234,179,8,.08); border: 1px solid rgba(234,179,8,.2);
-      border-radius: 12px; padding: 16px 20px;
-      display: flex; gap: 12px; align-items: flex-start;
+      border-radius: 12px; padding: 14px 16px;
+      display: flex; gap: 10px; align-items: flex-start;
     }
-    .payment-box .icon { font-size: 20px; flex-shrink: 0; }
-    .payment-box p { font-size: 12px; color: #EAB308; line-height: 1.7; }
+    .payment-box .icon { font-size: 18px; flex-shrink: 0; }
+    .payment-box p { font-size: 11px; color: #EAB308; line-height: 1.7; }
 
     /* ---- FOOTER CTA ---- */
     .footer-cta {
-      padding: 48px 20px; text-align: center;
-      background: radial-gradient(ellipse at bottom, rgba(139,92,246,.12) 0%, transparent 60%);
+      padding: 36px 16px 24px; text-align: center;
+      background: radial-gradient(ellipse at bottom, rgba(139,92,246,.1) 0%, transparent 60%);
       border-top: 1px solid rgba(255,255,255,.05);
     }
-    .footer-cta h2 { font-size: clamp(20px,4vw,28px); font-weight: 800; margin-bottom: 8px; }
-    .footer-cta .sub { color: var(--muted); font-size: 14px; max-width: 400px; margin: 0 auto 28px; }
+    .footer-cta h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .footer-cta .sub { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
     .footer-card {
-      display: inline-flex; flex-direction: column; align-items: center; gap: 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
       background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
-      border-radius: 20px; padding: 28px 40px;
+      border-radius: 16px; padding: 24px 20px;
     }
     .footer-brand {
-      font-size: 14px; font-weight: 800;
+      font-size: 13px; font-weight: 800;
       background: linear-gradient(135deg, var(--blue), var(--purple));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       background-clip: text; letter-spacing: 1px;
     }
     .footer-phone {
-      display: inline-flex; align-items: center; gap: 10px;
+      display: inline-flex; align-items: center; gap: 8px;
       background: linear-gradient(135deg, var(--blue), var(--purple));
-      color: #fff; font-weight: 800; font-size: 22px;
-      padding: 16px 40px; border-radius: 14px; text-decoration: none;
-      box-shadow: 0 4px 30px rgba(14,165,233,.3);
+      color: #fff; font-weight: 800; font-size: 20px;
+      padding: 14px 32px; border-radius: 12px; text-decoration: none;
+      box-shadow: 0 4px 24px rgba(14,165,233,.3);
       animation: pulse 2s ease-in-out infinite;
-      transition: transform .2s;
+      -webkit-tap-highlight-color: transparent;
     }
-    .footer-phone:hover { transform: scale(1.03); }
-    .footer-small { font-size: 11px; color: var(--dim); }
-    .copyright { color: #334155; font-size: 11px; margin-top: 36px; }
+    .footer-phone:active { transform: scale(0.97); }
+    .footer-small { font-size: 10px; color: var(--dim); }
+    .copyright { color: #334155; font-size: 10px; margin-top: 28px; }
 
-    @media(max-width:480px) {
-      .hero { padding: 40px 16px 30px; }
-      .pkg-card { padding: 28px 18px; }
-      .footer-card { padding: 24px 24px; }
-      .footer-phone { font-size: 18px; padding: 14px 28px; }
+    /* ==== TABLET (600px+) ==== */
+    @media (min-width: 600px) {
+      :root { --section-pad: 44px 28px; --card-pad: 28px 24px; }
+      .hero { padding: 52px 28px 36px; }
+      .hero h1 { font-size: 42px; }
+      .hero .tagline { font-size: 18px; }
+      .tech-strip { justify-content: center; flex-wrap: wrap; overflow-x: visible; padding: 20px 28px; }
+      .tab-switcher { max-width: 400px; margin-left: auto; margin-right: auto; margin-bottom: 20px; }
+      .pkg-card { max-width: 520px; margin-left: auto; margin-right: auto; }
+      .why-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .referral { max-width: 520px; margin-left: auto; margin-right: auto; }
+      .payment-notice { max-width: 520px; margin-left: auto; margin-right: auto; }
+      .feature-item:hover { border-color: rgba(255,255,255,.12); }
+      .why-card:hover { border-color: rgba(255,255,255,.12); transform: translateY(-2px); }
     }
+
+    /* ==== DESKTOP (900px+) ==== */
+    @media (min-width: 900px) {
+      :root { --section-pad: 56px 40px; --card-pad: 36px 32px; }
+      .sticky-cta { display: none !important; }
+      .bottom-spacer { height: 0; }
+      .desktop-only { display: flex; }
+      body { scrollbar-width: thin; -ms-overflow-style: auto; }
+      body::-webkit-scrollbar { display: block; width: 6px; }
+      body::-webkit-scrollbar-track { background: var(--bg); }
+      body::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+      .hero { padding: 64px 40px 48px; }
+      .hero h1 { font-size: 54px; }
+      .hero .subtitle { font-size: 13px; letter-spacing: 5px; }
+      .hero .tagline { font-size: 21px; max-width: 600px; margin-left: auto; margin-right: auto; }
+      .hero .sub-tagline { font-size: 14px; max-width: 500px; margin-left: auto; margin-right: auto; }
+      .packages { max-width: 900px; margin-left: auto; margin-right: auto; }
+      .packages h2 { font-size: 30px; }
+      .pkg-card { max-width: 560px; }
+      .pkg-price { font-size: 44px; }
+      .feature-list { gap: 8px; }
+      .feature-item { padding: 11px 16px; }
+      .feature-text { font-size: 13.5px; }
+      .why-us-inner { max-width: 840px; margin: 0 auto; }
+      .why-us h2 { font-size: 28px; }
+      .why-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .why-card { padding: 22px 20px; }
+      .why-card .icon { font-size: 28px; }
+      .why-card h4 { font-size: 15px; }
+      .why-card p { font-size: 12px; }
+      .referral { max-width: 580px; padding: 36px 20px; }
+      .payment-notice { max-width: 580px; }
+      .footer-card { padding: 28px 44px; }
+      .footer-phone { font-size: 22px; padding: 16px 40px; }
+    }
+
+    /* ==== LARGE DESKTOP (1200px+) ==== */
+    @media (min-width: 1200px) {
+      .hero h1 { font-size: 60px; }
+      .why-grid { gap: 20px; }
+    }
+
+    /* Notch phones safe area */
+    @supports(padding: max(0px)) {
+      .hero { padding-top: max(44px, env(safe-area-inset-top)); }
+    }
+
+    /* Accessibility: reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important; transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Desktop CTA styles */
+    .hero-cta-desktop {
+      gap: 12px; justify-content: center; margin-top: 24px;
+    }
+    .btn-primary-lg {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--blue), #2563EB);
+      color: #fff; font-weight: 700; font-size: 15px;
+      padding: 14px 32px; border-radius: 12px; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(14,165,233,.4); transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary-lg:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(14,165,233,.5); }
+    .btn-secondary-lg {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      color: var(--text); font-weight: 600; font-size: 15px;
+      padding: 14px 32px; border-radius: 12px; text-decoration: none;
+      transition: background .2s;
+    }
+    .btn-secondary-lg:hover { background: rgba(255,255,255,.08); }
   </style>
 </head>
 <body>
@@ -270,19 +359,18 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-grid"></div>
-    <div class="badge anim-1">🚀 Premium Web Solutions</div>
-    <div class="anim-2">
-      <h1>NeDeee Technology</h1>
-      <p class="subtitle">Your Digital Future Starts Here</p>
-    </div>
-    <p class="tagline anim-3">
+    <div class="badge">🚀 Premium Web Solutions</div>
+    <h1>NeDeee Technology</h1>
+    <p class="subtitle">Your Digital Future Starts Here</p>
+    <p class="tagline">
       আমরা শুধু ওয়েবসাইট বানাই না —<br/>
       <span>আপনার ব্যবসার ডিজিটাল ভবিষ্যৎ তৈরি করি</span>
     </p>
-    <p class="sub-tagline anim-4">সাশ্রয়ী মূল্যে প্রিমিয়াম কোয়ালিটি ওয়েবসাইট — React.js, Node.js ও আধুনিক টেকনোলজিতে তৈরি</p>
-    <div class="cta-row anim-5">
-      <a href="tel:01821566036" class="btn-primary">📞 কল করুন</a>
-      <div class="btn-secondary">📱 01821566036</div>
+    <p class="sub-tagline">সাশ্রয়ী মূল্যে প্রিমিয়াম কোয়ালিটি ওয়েবসাইট — React.js, Node.js ও আধুনিক টেকনোলজিতে তৈরি</p>
+    <div class="hero-phone">📱 01821566036</div>
+    <div class="hero-cta-desktop desktop-only">
+      <a href="tel:01821566036" class="btn-primary-lg">📞 কল করুন</a>
+      <a href="https://wa.me/8801821566036" target="_blank" rel="noopener" class="btn-secondary-lg">💬 WhatsApp</a>
     </div>
   </section>
 
@@ -299,13 +387,10 @@
   <section class="packages">
     <h2>আমাদের প্যাকেজসমূহ</h2>
     <p class="section-sub">ডোমেইন + হোস্টিং + ডেভেলপমেন্ট — সব একসাথে</p>
-
     <div class="tab-switcher">
       <button class="tab-btn active-blue" id="tab-business" onclick="switchTab('business')">💼 Business</button>
       <button class="tab-btn" id="tab-ecommerce" onclick="switchTab('ecommerce')">🛒 E-Commerce</button>
     </div>
-
-    <!-- Business Package -->
     <div class="pkg-card blue-border active" id="pkg-business">
       <div class="pkg-header">
         <span class="pkg-icon">💼</span>
@@ -320,8 +405,6 @@
       </div>
       <div class="feature-list" id="business-features"></div>
     </div>
-
-    <!-- E-Commerce Package -->
     <div class="pkg-card purple-border" id="pkg-ecommerce">
       <div class="best-badge">🔥 BEST VALUE</div>
       <div class="pkg-header">
@@ -377,12 +460,20 @@
     <p class="copyright">© 2025 NeDeee Technology | All Rights Reserved</p>
   </section>
 
+  <div class="bottom-spacer"></div>
+
+  <!-- STICKY BOTTOM CTA (mobile) -->
+  <div class="sticky-cta">
+    <a href="tel:01821566036" class="cta-call">📞 কল করুন</a>
+    <a href="https://wa.me/8801821566036" target="_blank" rel="noopener" class="cta-msg">💬 WhatsApp</a>
+  </div>
+
   <script>
     const businessFeatures = [
       ["আধুনিক ও প্রফেশনাল ডিজাইন", "Modern & Professional Design"],
       ["মোবাইল ও ডেস্কটপ রেসপন্সিভ", "Mobile & Desktop Responsive"],
       ["React.js + Next.js ফ্রেমওয়ার্ক", "React.js + Next.js Framework"],
-      ["৫-৭ পেজ (Home, About, Services, Contact, etc.)", "5-7 Pages"],
+      ["৫-৭ পেজ (Home, About, Services, Contact)", "5-7 Pages"],
       ["১ বছরের ডোমেইন (.com) ফ্রি", "1 Year Free Domain (.com)"],
       ["১ বছরের হোস্টিং ফ্রি", "1 Year Free Hosting"],
       ["SSL সার্টিফিকেট (HTTPS)", "SSL Certificate (HTTPS)"],
@@ -392,7 +483,6 @@
       ["কন্টাক্ট ফর্ম", "Contact Form"],
       ["৭ দিনের মধ্যে ডেলিভারি", "Delivery Within 7 Days"],
     ];
-
     const ecommerceFeatures = [
       ["সম্পূর্ণ অনলাইন শপ সিস্টেম", "Complete Online Shop System"],
       ["প্রোডাক্ট আপলোড ও ম্যানেজমেন্ট", "Product Upload & Management"],
@@ -407,61 +497,35 @@
       ["মোবাইল ফ্রেন্ডলি ডিজাইন", "Mobile Friendly Design"],
       ["১০-১৪ দিনের মধ্যে ডেলিভারি", "Delivery Within 10-14 Days"],
     ];
-
     const whyUsData = [
       ["🔧", "আধুনিক টেকনোলজি", "WordPress নয় — React.js ও Node.js দিয়ে কাস্টম ডেভেলপমেন্ট"],
       ["⚡", "সুপার ফাস্ট লোডিং", "Next.js SSR/SSG দিয়ে লাইটনিং ফাস্ট পারফরম্যান্স"],
       ["🔒", "সিকিউরিটি ফার্স্ট", "SSL, সিকিউর API এবং ডাটা এনক্রিপশন"],
       ["📱", "১০০% রেসপন্সিভ", "মোবাইল, ট্যাবলেট ও ডেস্কটপে পারফেক্ট"],
-      ["🎯", "SEO অপ্টিমাইজড", "Google-এ আপনার ওয়েবসাইট সহজে খুঁজে পাওয়া যাবে"],
-      ["🤝", "ফুল সাপোর্ট", "ডেলিভারির পরেও গাইডলাইন ও টেকনিক্যাল সাপোর্ট"],
+      ["🎯", "SEO অপ্টিমাইজড", "Google-এ সহজে খুঁজে পাওয়া যাবে"],
+      ["🤝", "ফুল সাপোর্ট", "ডেলিভারির পরেও গাইডলাইন ও সাপোর্ট"],
     ];
 
-    function renderFeatures(containerId, features, color) {
-      const container = document.getElementById(containerId);
-      const hoverClass = color === 'blue' ? 'blue-hover' : 'purple-hover';
-      container.innerHTML = features.map(([bn, en]) => `
-        <div class="feature-item ${hoverClass}">
+    function renderFeatures(id, features, color) {
+      document.getElementById(id).innerHTML = features.map(([bn, en]) => `
+        <div class="feature-item">
           <div class="check-icon ${color}">✓</div>
-          <div>
-            <div class="feature-text">${bn}</div>
-            <div class="feature-text-en">${en}</div>
-          </div>
-        </div>
-      `).join('');
+          <div><div class="feature-text">${bn}</div><div class="feature-text-en">${en}</div></div>
+        </div>`).join('');
     }
-
     function renderWhyUs() {
-      const grid = document.getElementById('why-grid');
-      grid.innerHTML = whyUsData.map(([icon, title, desc]) => `
+      document.getElementById('why-grid').innerHTML = whyUsData.map(([icon, title, desc]) => `
         <div class="why-card">
-          <span class="icon">${icon}</span>
-          <h4>${title}</h4>
-          <p>${desc}</p>
-        </div>
-      `).join('');
+          <span class="icon">${icon}</span><h4>${title}</h4><p>${desc}</p>
+        </div>`).join('');
     }
-
     function switchTab(tab) {
-      const bizBtn = document.getElementById('tab-business');
-      const ecomBtn = document.getElementById('tab-ecommerce');
-      const bizPkg = document.getElementById('pkg-business');
-      const ecomPkg = document.getElementById('pkg-ecommerce');
-
-      if (tab === 'business') {
-        bizBtn.className = 'tab-btn active-blue';
-        ecomBtn.className = 'tab-btn';
-        bizPkg.classList.add('active');
-        ecomPkg.classList.remove('active');
-      } else {
-        bizBtn.className = 'tab-btn';
-        ecomBtn.className = 'tab-btn active-purple';
-        bizPkg.classList.remove('active');
-        ecomPkg.classList.add('active');
-      }
+      document.getElementById('tab-business').className = tab === 'business' ? 'tab-btn active-blue' : 'tab-btn';
+      document.getElementById('tab-ecommerce').className = tab === 'ecommerce' ? 'tab-btn active-purple' : 'tab-btn';
+      document.getElementById('pkg-business').classList.toggle('active', tab === 'business');
+      document.getElementById('pkg-ecommerce').classList.toggle('active', tab === 'ecommerce');
     }
 
-    // Init
     renderFeatures('business-features', businessFeatures, 'blue');
     renderFeatures('ecommerce-features', ecommerceFeatures, 'purple');
     renderWhyUs();
