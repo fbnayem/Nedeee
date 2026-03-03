@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeDeee Technology — সাশ্রয়ী মূল্যে প্রিমিয়াম ওয়েবসাইট সার্ভিস</title>
+  <meta name="description" content="NeDeee Technology — React.js, Node.js ও আধুনিক টেকনোলজিতে তৈরি সাশ্রয়ী মূল্যে প্রিমিয়াম ওয়েবসাইট। বিজনেস ওয়েবসাইট ১০,০০০ টাকা, ই-কমার্স ১৫,০০০ টাকা।" />
+  <meta property="og:title" content="NeDeee Technology — Premium Web Solutions" />
+  <meta property="og:description" content="সাশ্রয়ী মূল্যে প্রিমিয়াম কোয়ালিটি ওয়েবসাইট — React.js, Node.js ও আধুনিক টেকনোলজিতে তৈরি" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #0EA5E9; --purple: #8B5CF6; --pink: #EC4899;
+      --bg: #0A0A0F; --surface: rgba(255,255,255,0.03);
+      --border: rgba(255,255,255,0.06); --text: #E2E8F0;
+      --muted: #94A3B8; --dim: #64748B;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif;
+      background: var(--bg); color: var(--text);
+      overflow-x: hidden; line-height: 1.6;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.65} }
+    @keyframes slideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    @keyframes glow { 0%,100%{box-shadow:0 0 20px rgba(14,165,233,.3)} 50%{box-shadow:0 0 40px rgba(139,92,246,.5)} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+    .anim-1{animation:slideUp .5s ease-out both}
+    .anim-2{animation:slideUp .7s ease-out both}
+    .anim-3{animation:slideUp .9s ease-out both}
+    .anim-4{animation:slideUp 1s ease-out both}
+    .anim-5{animation:slideUp 1.1s ease-out both}
+
+    /* ---- HERO ---- */
+    .hero {
+      position: relative; padding: 60px 20px 40px; text-align: center;
+      background: radial-gradient(ellipse at top, rgba(14,165,233,.15) 0%, rgba(139,92,246,.08) 40%, transparent 70%);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: .03;
+      background-image: linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px),
+                         linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px);
+      background-size: 60px 60px; pointer-events: none;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(14,165,233,.1); border: 1px solid rgba(14,165,233,.2);
+      border-radius: 100px; padding: 8px 20px; margin-bottom: 24;
+      font-size: 10px; color: var(--blue); font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 56px); font-weight: 900; line-height: 1.15; margin-bottom: 4px;
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--pink));
+      background-size: 200% 200%; animation: gradientShift 4s ease infinite;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .subtitle {
+      font-size: clamp(12px, 2.2vw, 15px); color: var(--dim);
+      letter-spacing: 4px; text-transform: uppercase; font-weight: 600; margin-bottom: 24px;
+    }
+    .hero .tagline {
+      font-size: clamp(15px, 3vw, 20px); color: #CBD5E1;
+      max-width: 600px; margin: 0 auto 16px; line-height: 1.7;
+    }
+    .hero .tagline span { color: var(--blue); font-weight: 700; }
+    .hero .sub-tagline { font-size: 13px; color: var(--dim); max-width: 500px; margin: 0 auto 32px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--blue), #2563EB);
+      color: #fff; font-weight: 700; font-size: 15px;
+      padding: 14px 32px; border-radius: 12px; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(14,165,233,.4);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(14,165,233,.5); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      color: var(--text); font-weight: 600; font-size: 15px;
+      padding: 14px 32px; border-radius: 12px;
+    }
+
+    /* ---- TECH STRIP ---- */
+    .tech-strip {
+      display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+      padding: 24px 20px; background: rgba(255,255,255,.02);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .tech-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 8px; padding: 8px 14px;
+    }
+    .tech-chip .icon { font-size: 16px; }
+    .tech-chip .name { font-size: 12px; font-weight: 700; color: var(--text); }
+    .tech-chip .desc { font-size: 9px; color: var(--dim); }
+
+    /* ---- PACKAGES ---- */
+    .packages { padding: 48px 20px; max-width: 900px; margin: 0 auto; }
+    .packages h2 { text-align: center; font-size: clamp(22px,4vw,32px); font-weight: 800; margin-bottom: 8px; }
+    .packages .section-sub { text-align: center; color: var(--dim); font-size: 14px; margin-bottom: 36px; }
+
+    .tab-switcher {
+      display: flex; gap: 4px; justify-content: center;
+      background: rgba(255,255,255,.04); border-radius: 12px; padding: 4px;
+      max-width: 420px; margin: 0 auto 32px;
+    }
+    .tab-btn {
+      flex: 1; padding: 12px 16px; border: none; border-radius: 10px;
+      background: transparent; color: var(--muted);
+      font-weight: 700; font-size: 13px; cursor: pointer;
+      transition: all .3s ease; font-family: inherit;
+    }
+    .tab-btn.active-blue { background: linear-gradient(135deg, var(--blue), #2563EB); color: #fff; }
+    .tab-btn.active-purple { background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; }
+
+    .pkg-card {
+      position: relative; background: var(--surface);
+      border-radius: 20px; padding: 36px 28px;
+      max-width: 540px; margin: 0 auto;
+      animation: slideUp .4s ease-out both;
+      display: none;
+    }
+    .pkg-card.active { display: block; }
+    .pkg-card.blue-border { border: 1px solid rgba(14,165,233,.2); }
+    .pkg-card.purple-border { border: 1px solid rgba(139,92,246,.2); }
+
+    .best-badge {
+      position: absolute; top: -12px; right: 20px;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: #fff; font-size: 11px; font-weight: 800;
+      padding: 6px 16px; border-radius: 20px; letter-spacing: 1px;
+    }
+    .pkg-header { text-align: center; margin-bottom: 28px; }
+    .pkg-icon { font-size: 48px; display: block; margin-bottom: 12px; animation: float 3s ease-in-out infinite; }
+    .pkg-name { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+    .pkg-name-en { font-size: 13px; color: var(--dim); margin-bottom: 16px; }
+    .pkg-price-row { display: flex; align-items: baseline; justify-content: center; gap: 4px; }
+    .pkg-price-label { font-size: 14px; color: var(--dim); }
+    .pkg-price {
+      font-size: 42px; font-weight: 900;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .pkg-price.blue-grad { background-image: linear-gradient(135deg, var(--blue), #2563EB); }
+    .pkg-price.purple-grad { background-image: linear-gradient(135deg, var(--purple), var(--pink)); }
+    .pkg-price-currency { font-size: 16px; color: var(--muted); font-weight: 600; }
+    .pkg-price-note { font-size: 11px; color: var(--dim); margin-top: 4px; }
+
+    .feature-list { display: flex; flex-direction: column; gap: 8px; }
+    .feature-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px; border-radius: 10px;
+      background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.04);
+      transition: all .2s ease;
+    }
+    .feature-item:hover { border-color: rgba(255,255,255,.12); }
+    .feature-item.blue-hover:hover { background: rgba(14,165,233,.06); border-color: rgba(14,165,233,.2); }
+    .feature-item.purple-hover:hover { background: rgba(139,92,246,.06); border-color: rgba(139,92,246,.2); }
+    .check-icon {
+      width: 22px; height: 22px; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 12px; font-weight: 900;
+    }
+    .check-icon.blue { background: rgba(14,165,233,.15); color: var(--blue); }
+    .check-icon.purple { background: rgba(139,92,246,.15); color: var(--purple); }
+    .feature-text { font-size: 13px; font-weight: 600; }
+    .feature-text-en { font-size: 10px; color: var(--dim); }
+
+    /* ---- WHY US ---- */
+    .why-us {
+      padding: 48px 20px; background: rgba(255,255,255,.02);
+      border-top: 1px solid rgba(255,255,255,.05);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .why-us-inner { max-width: 800px; margin: 0 auto; }
+    .why-us h2 { text-align: center; font-size: clamp(20px,4vw,28px); font-weight: 800; margin-bottom: 8px; }
+    .why-us .section-sub { text-align: center; color: var(--dim); font-size: 13px; margin-bottom: 36px; }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;
+    }
+    .why-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 18px;
+      transition: border-color .3s, transform .3s;
+    }
+    .why-card:hover { border-color: rgba(255,255,255,.12); transform: translateY(-2px); }
+    .why-card .icon { font-size: 28px; display: block; margin-bottom: 10px; }
+    .why-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .why-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+    /* ---- REFERRAL ---- */
+    .referral { padding: 36px 20px; max-width: 600px; margin: 0 auto; }
+    .referral-card {
+      background: linear-gradient(135deg, rgba(14,165,233,.1), rgba(139,92,246,.1));
+      border: 1px solid rgba(14,165,233,.2);
+      border-radius: 16px; padding: 28px 24px; text-align: center;
+      animation: glow 3s ease-in-out infinite;
+    }
+    .referral-card .icon { font-size: 36px; display: block; margin-bottom: 12px; }
+    .referral-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .referral-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .referral-card p span { color: var(--blue); font-weight: 700; }
+
+    /* ---- PAYMENT NOTICE ---- */
+    .payment-notice { padding: 0 20px 24px; max-width: 600px; margin: 0 auto; }
+    .payment-box {
+      background: rgba(234,179,8,.08); border: 1px solid rgba(234,179,8,.2);
+      border-radius: 12px; padding: 16px 20px;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .payment-box .icon { font-size: 20px; flex-shrink: 0; }
+    .payment-box p { font-size: 12px; color: #EAB308; line-height: 1.7; }
+
+    /* ---- FOOTER CTA ---- */
+    .footer-cta {
+      padding: 48px 20px; text-align: center;
+      background: radial-gradient(ellipse at bottom, rgba(139,92,246,.12) 0%, transparent 60%);
+      border-top: 1px solid rgba(255,255,255,.05);
+    }
+    .footer-cta h2 { font-size: clamp(20px,4vw,28px); font-weight: 800; margin-bottom: 8px; }
+    .footer-cta .sub { color: var(--muted); font-size: 14px; max-width: 400px; margin: 0 auto 28px; }
+    .footer-card {
+      display: inline-flex; flex-direction: column; align-items: center; gap: 16px;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px; padding: 28px 40px;
+    }
+    .footer-brand {
+      font-size: 14px; font-weight: 800;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; letter-spacing: 1px;
+    }
+    .footer-phone {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: #fff; font-weight: 800; font-size: 22px;
+      padding: 16px 40px; border-radius: 14px; text-decoration: none;
+      box-shadow: 0 4px 30px rgba(14,165,233,.3);
+      animation: pulse 2s ease-in-out infinite;
+      transition: transform .2s;
+    }
+    .footer-phone:hover { transform: scale(1.03); }
+    .footer-small { font-size: 11px; color: var(--dim); }
+    .copyright { color: #334155; font-size: 11px; margin-top: 36px; }
+
+    @media(max-width:480px) {
+      .hero { padding: 40px 16px 30px; }
+      .pkg-card { padding: 28px 18px; }
+      .footer-card { padding: 24px 24px; }
+      .footer-phone { font-size: 18px; padding: 14px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="badge anim-1">🚀 Premium Web Solutions</div>
+    <div class="anim-2">
+      <h1>NeDeee Technology</h1>
+      <p class="subtitle">Your Digital Future Starts Here</p>
+    </div>
+    <p class="tagline anim-3">
+      আমরা শুধু ওয়েবসাইট বানাই না —<br/>
+      <span>আপনার ব্যবসার ডিজিটাল ভবিষ্যৎ তৈরি করি</span>
+    </p>
+    <p class="sub-tagline anim-4">সাশ্রয়ী মূল্যে প্রিমিয়াম কোয়ালিটি ওয়েবসাইট — React.js, Node.js ও আধুনিক টেকনোলজিতে তৈরি</p>
+    <div class="cta-row anim-5">
+      <a href="tel:01821566036" class="btn-primary">📞 কল করুন</a>
+      <div class="btn-secondary">📱 01821566036</div>
+    </div>
+  </section>
+
+  <!-- TECH STRIP -->
+  <section class="tech-strip">
+    <div class="tech-chip"><span class="icon">⚛️</span><div><div class="name">React.js</div><div class="desc">ফ্রন্টএন্ড</div></div></div>
+    <div class="tech-chip"><span class="icon">▲</span><div><div class="name">Next.js</div><div class="desc">ফুলস্ট্যাক</div></div></div>
+    <div class="tech-chip"><span class="icon">🟢</span><div><div class="name">Node.js</div><div class="desc">ব্যাকএন্ড</div></div></div>
+    <div class="tech-chip"><span class="icon">⚡</span><div><div class="name">Express.js</div><div class="desc">API সার্ভার</div></div></div>
+    <div class="tech-chip"><span class="icon">🍃</span><div><div class="name">MongoDB</div><div class="desc">ডাটাবেস</div></div></div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="packages">
+    <h2>আমাদের প্যাকেজসমূহ</h2>
+    <p class="section-sub">ডোমেইন + হোস্টিং + ডেভেলপমেন্ট — সব একসাথে</p>
+
+    <div class="tab-switcher">
+      <button class="tab-btn active-blue" id="tab-business" onclick="switchTab('business')">💼 Business</button>
+      <button class="tab-btn" id="tab-ecommerce" onclick="switchTab('ecommerce')">🛒 E-Commerce</button>
+    </div>
+
+    <!-- Business Package -->
+    <div class="pkg-card blue-border active" id="pkg-business">
+      <div class="pkg-header">
+        <span class="pkg-icon">💼</span>
+        <div class="pkg-name">বিজনেস ওয়েবসাইট</div>
+        <div class="pkg-name-en">Business Website</div>
+        <div class="pkg-price-row">
+          <span class="pkg-price-label">মাত্র</span>
+          <span class="pkg-price blue-grad">১০,০০০</span>
+          <span class="pkg-price-currency">টাকা</span>
+        </div>
+        <div class="pkg-price-note">ডোমেইন + হোস্টিং ১ বছরের জন্য ফ্রি</div>
+      </div>
+      <div class="feature-list" id="business-features"></div>
+    </div>
+
+    <!-- E-Commerce Package -->
+    <div class="pkg-card purple-border" id="pkg-ecommerce">
+      <div class="best-badge">🔥 BEST VALUE</div>
+      <div class="pkg-header">
+        <span class="pkg-icon">🛒</span>
+        <div class="pkg-name">ই-কমার্স ওয়েবসাইট</div>
+        <div class="pkg-name-en">E-Commerce Website</div>
+        <div class="pkg-price-row">
+          <span class="pkg-price-label">মাত্র</span>
+          <span class="pkg-price purple-grad">১৫,০০০</span>
+          <span class="pkg-price-currency">টাকা</span>
+        </div>
+        <div class="pkg-price-note">ডোমেইন + হোস্টিং ১ বছরের জন্য ফ্রি</div>
+      </div>
+      <div class="feature-list" id="ecommerce-features"></div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-us">
+    <div class="why-us-inner">
+      <h2>🔒 কেন NeDeee Technology?</h2>
+      <p class="section-sub">WordPress নয় — আমরা কোড করি React.js ও Node.js দিয়ে</p>
+      <div class="why-grid" id="why-grid"></div>
+    </div>
+  </section>
+
+  <!-- REFERRAL -->
+  <section class="referral">
+    <div class="referral-card">
+      <span class="icon">🎁</span>
+      <h3>রেফারেল বোনাস — ১০% ডিসকাউন্ট!</h3>
+      <p>আপনি যদি একজন নতুন কাস্টমার রেফার করেন, তাহলে আপনার চলমান (Running) প্রজেক্টেই পাবেন <span>১০% ডিসকাউন্ট</span></p>
+    </div>
+  </section>
+
+  <!-- PAYMENT NOTICE -->
+  <section class="payment-notice">
+    <div class="payment-box">
+      <span class="icon">📌</span>
+      <p><strong>গুরুত্বপূর্ণ:</strong> কাজ শুরুর পূর্বে সম্পূর্ণ অগ্রিম পেমেন্ট গ্রহণ করা হয়, কারণ প্রতিটি প্রজেক্টে আমরা প্রিমিয়াম টেকনোলজি ও ডেডিকেটেড সময় বিনিয়োগ করি — আপনার কাজের মান নিশ্চিত করার জন্য।</p>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <section class="footer-cta">
+    <h2>আজই শুরু করুন! 🚀</h2>
+    <p class="sub">আপনার ব্যবসাকে অনলাইনে শক্ত অবস্থানে নিতে এখনই যোগাযোগ করুন</p>
+    <div class="footer-card">
+      <div class="footer-brand">NeDeee Technology</div>
+      <a href="tel:01821566036" class="footer-phone">📞 01821566036</a>
+      <p class="footer-small">ইনবক্স করুন অথবা কল করুন — আমরা আপনার পাশে আছি</p>
+    </div>
+    <p class="copyright">© 2025 NeDeee Technology | All Rights Reserved</p>
+  </section>
+
+  <script>
+    const businessFeatures = [
+      ["আধুনিক ও প্রফেশনাল ডিজাইন", "Modern & Professional Design"],
+      ["মোবাইল ও ডেস্কটপ রেসপন্সিভ", "Mobile & Desktop Responsive"],
+      ["React.js + Next.js ফ্রেমওয়ার্ক", "React.js + Next.js Framework"],
+      ["৫-৭ পেজ (Home, About, Services, Contact, etc.)", "5-7 Pages"],
+      ["১ বছরের ডোমেইন (.com) ফ্রি", "1 Year Free Domain (.com)"],
+      ["১ বছরের হোস্টিং ফ্রি", "1 Year Free Hosting"],
+      ["SSL সার্টিফিকেট (HTTPS)", "SSL Certificate (HTTPS)"],
+      ["SEO ফ্রেন্ডলি স্ট্রাকচার", "SEO Friendly Structure"],
+      ["Google Maps ইন্টিগ্রেশন", "Google Maps Integration"],
+      ["সোশ্যাল মিডিয়া লিংক", "Social Media Links"],
+      ["কন্টাক্ট ফর্ম", "Contact Form"],
+      ["৭ দিনের মধ্যে ডেলিভারি", "Delivery Within 7 Days"],
+    ];
+
+    const ecommerceFeatures = [
+      ["সম্পূর্ণ অনলাইন শপ সিস্টেম", "Complete Online Shop System"],
+      ["প্রোডাক্ট আপলোড ও ম্যানেজমেন্ট", "Product Upload & Management"],
+      ["অর্ডার ও ইনভেন্টরি ম্যানেজমেন্ট", "Order & Inventory Management"],
+      ["React.js + Node.js + Express.js", "React.js + Node.js + Express.js"],
+      ["bKash / Nagad / SSLCommerz পেমেন্ট", "bKash / Nagad / SSLCommerz Payment"],
+      ["১ বছরের ডোমেইন (.com) ফ্রি", "1 Year Free Domain (.com)"],
+      ["১ বছরের হোস্টিং ফ্রি", "1 Year Free Hosting"],
+      ["SSL সার্টিফিকেট (HTTPS)", "SSL Certificate (HTTPS)"],
+      ["অ্যাডমিন ড্যাশবোর্ড", "Admin Dashboard"],
+      ["কাস্টমার রিভিউ সিস্টেম", "Customer Review System"],
+      ["মোবাইল ফ্রেন্ডলি ডিজাইন", "Mobile Friendly Design"],
+      ["১০-১৪ দিনের মধ্যে ডেলিভারি", "Delivery Within 10-14 Days"],
+    ];
+
+    const whyUsData = [
+      ["🔧", "আধুনিক টেকনোলজি", "WordPress নয় — React.js ও Node.js দিয়ে কাস্টম ডেভেলপমেন্ট"],
+      ["⚡", "সুপার ফাস্ট লোডিং", "Next.js SSR/SSG দিয়ে লাইটনিং ফাস্ট পারফরম্যান্স"],
+      ["🔒", "সিকিউরিটি ফার্স্ট", "SSL, সিকিউর API এবং ডাটা এনক্রিপশন"],
+      ["📱", "১০০% রেসপন্সিভ", "মোবাইল, ট্যাবলেট ও ডেস্কটপে পারফেক্ট"],
+      ["🎯", "SEO অপ্টিমাইজড", "Google-এ আপনার ওয়েবসাইট সহজে খুঁজে পাওয়া যাবে"],
+      ["🤝", "ফুল সাপোর্ট", "ডেলিভারির পরেও গাইডলাইন ও টেকনিক্যাল সাপোর্ট"],
+    ];
+
+    function renderFeatures(containerId, features, color) {
+      const container = document.getElementById(containerId);
+      const hoverClass = color === 'blue' ? 'blue-hover' : 'purple-hover';
+      container.innerHTML = features.map(([bn, en]) => `
+        <div class="feature-item ${hoverClass}">
+          <div class="check-icon ${color}">✓</div>
+          <div>
+            <div class="feature-text">${bn}</div>
+            <div class="feature-text-en">${en}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderWhyUs() {
+      const grid = document.getElementById('why-grid');
+      grid.innerHTML = whyUsData.map(([icon, title, desc]) => `
+        <div class="why-card">
+          <span class="icon">${icon}</span>
+          <h4>${title}</h4>
+          <p>${desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function switchTab(tab) {
+      const bizBtn = document.getElementById('tab-business');
+      const ecomBtn = document.getElementById('tab-ecommerce');
+      const bizPkg = document.getElementById('pkg-business');
+      const ecomPkg = document.getElementById('pkg-ecommerce');
+
+      if (tab === 'business') {
+        bizBtn.className = 'tab-btn active-blue';
+        ecomBtn.className = 'tab-btn';
+        bizPkg.classList.add('active');
+        ecomPkg.classList.remove('active');
+      } else {
+        bizBtn.className = 'tab-btn';
+        ecomBtn.className = 'tab-btn active-purple';
+        bizPkg.classList.remove('active');
+        ecomPkg.classList.add('active');
+      }
+    }
+
+    // Init
+    renderFeatures('business-features', businessFeatures, 'blue');
+    renderFeatures('ecommerce-features', ecommerceFeatures, 'purple');
+    renderWhyUs();
+  </script>
+</body>
+</html>
